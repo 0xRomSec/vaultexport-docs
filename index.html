@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VaultExport for Jira — Zero-Egress Excel, Word &amp; PDF Exporter</title>
+  <meta name="description" content="Runs on Atlassian 3-in-1 Excel (.xlsx), Word (.docx), and Vector PDF exporter for Jira Cloud &amp; Jira Service Management with corporate templates, dual-lane automation, and zero data egress." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="./index.html">
+        <img src="./assets/icon-144x144.png" alt="VaultExport icon" />
+        <span>VaultExport for Jira</span>
+      </a>
+      <nav class="nav">
+        <a class="active" href="./index.html">Overview</a>
+        <a href="./docs.html">Documentation</a>
+        <a href="./security.html">Security &amp; Trust</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./eula.html">EULA</a>
+        <a href="./support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="badge">Runs on Atlassian · Zero External Egress</span>
+      <h1>Zero-Egress Excel, Word &amp; PDF Exports Built 100% Inside Atlassian Cloud</h1>
+      <p class="lead">
+        Replace three separate exporter apps with one pure-Forge exporter for Jira Cloud and Jira Service Management.
+        Preserve corporate Excel charts &amp; Word layouts, enforce fail-closed JSM customer-safe redaction, and automate bulk report attachments — without a single byte ever leaving Atlassian Cloud.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="./docs.html">Read Documentation</a>
+        <a class="btn btn-secondary" href="./security.html">Security &amp; Data Residency</a>
+        <a class="btn btn-secondary" href="./support.html">Contact Support</a>
+      </div>
+      <img class="hero-banner" src="./assets/banner-1120x548.png" alt="VaultExport zero-egress architecture visual" />
+    </section>
+
+    <section class="section">
+      <h2>Why Enterprise Jira &amp; JSM Teams Switch to VaultExport</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>3-in-1 Native Compilers</h3>
+          <p>Export up to 5,000 issues via JQL to multi-sheet Excel (<code>.xlsx</code> with live formulas &amp; formula-injection neutralization), editable Word dossiers (<code>.docx</code>), and crisp full-UTF-8 Vector PDFs (<code>.pdf</code> with embedded Liberation Sans fonts).</p>
+        </div>
+        <div class="card">
+          <h3>Corporate Template Preservation</h3>
+          <p>Upload your company's <code>.xlsx</code> and <code>.docx</code> templates into Atlassian Forge Object Store (<code>&le;10 MB</code>). Surgical OOXML injection keeps existing Excel charts, pivot tables, drawings, and styles intact byte-for-byte.</p>
+        </div>
+        <div class="card">
+          <h3>Fail-Closed JSM Guardrails</h3>
+          <p>Defaults strictly to <strong>Customer-Safe Copy</strong>: requires explicit <code>jsdPublic === true</code> on Jira Service Management comments, strips role/group-restricted comments, worklogs, and changelogs, and watermarks Internal Team Copies.</p>
+        </div>
+        <div class="card">
+          <h3>Dual-Lane Jira Automation</h3>
+          <p>Auto-generate and attach reports from Jira Automation rules. Single/small exports (<code>&le;10</code> issues) run synchronously as <code>asUser()</code> returning smart values; bulk exports run via 900s async Forge queues with pre-queue permission checks.</p>
+        </div>
+        <div class="card">
+          <h3>100% Runs on Atlassian</h3>
+          <p>Zero external servers, zero Forge Remotes, zero external API calls, zero CDN scripts. Your Jira data stays pinned to your Atlassian Data Residency realm with zero extra security questionnaires.</p>
+        </div>
+        <div class="card">
+          <h3>Strict CSP &amp; Zero-CVE Stack</h3>
+          <p>Compiled with pure-MIT zero-<code>eval</code> libraries verified with 0 High/Critical vulnerabilities, strict Atlassian Custom UI CSP compliance, and native Jira Light &amp; Dark mode.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Transparent Pricing (Paid via Atlassian)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>User Tier</th>
+            <th>Monthly Price</th>
+            <th>Included Features</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1 – 10 users</strong></td>
+            <td><strong>Free ($0/mo)</strong></td>
+            <td>Full Excel, Word &amp; PDF exports, corporate templates, JSM guardrails, Jira Automation — no watermarks.</td>
+          </tr>
+          <tr>
+            <td><strong>11 – 100 users</strong></td>
+            <td>$1.10 / user / mo</td>
+            <td>All features, up to 5,000 issues per export, Runs on Atlassian data residency, priority email support.</td>
+          </tr>
+          <tr>
+            <td><strong>101 – 250 users</strong></td>
+            <td>$0.70 / user / mo</td>
+            <td>Volume tier automatically billed via Atlassian Marketplace.</td>
+          </tr>
+          <tr>
+            <td><strong>251 – 1,000 users</strong></td>
+            <td>$0.35 / user / mo</td>
+            <td>Enterprise volume tier with predictable marginal cost.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <span>&copy; 2026 VaultExport Studio. Independent Atlassian Forge App.</span>
+    <span>
+      <a href="./security.html">Security</a> &middot;
+      <a href="./privacy.html">Privacy</a> &middot;
+      <a href="./eula.html">EULA</a> &middot;
+      <a href="./support.html">Support</a>
+    </span>
+  </footer>
+</body>
+</html>

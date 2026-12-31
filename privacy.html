@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — VaultExport for Jira</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="./index.html">
+        <img src="./assets/icon-144x144.png" alt="VaultExport icon" />
+        <span>VaultExport for Jira</span>
+      </a>
+      <nav class="nav">
+        <a href="./index.html">Overview</a>
+        <a href="./docs.html">Documentation</a>
+        <a href="./security.html">Security &amp; Trust</a>
+        <a class="active" href="./privacy.html">Privacy Policy</a>
+        <a href="./eula.html">EULA</a>
+        <a href="./support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container section">
+    <span class="badge">Effective Date: December 31, 2026</span>
+    <h1>Privacy Policy</h1>
+    <p class="lead">VaultExport Studio ("we", "us") respects your privacy and minimizes data processing by design. VaultExport for Jira runs 100% inside Atlassian Forge with zero external data transfer.</p>
+
+    <h2>1. Zero External Data Collection</h2>
+    <p>VaultExport for Jira does <strong>not</strong> transmit, copy, log, or store any Jira issue content, comments, attachments, usernames, or email addresses on any server outside Atlassian Cloud. We operate no external application servers, no third-party telemetry, and no marketing trackers inside the app.</p>
+
+    <h2>2. Data Processed &amp; Stored Inside Atlassian Cloud</h2>
+    <p>All app data remains strictly inside your Atlassian Cloud instance's isolated Forge storage (Atlassian Forge KVS and Atlassian Forge Object Store):</p>
+    <ul>
+      <li><strong>Transient Export Processing:</strong> Jira issue fields, comments, attachments, and SLA metrics requested by an authorized user or Jira Automation rule are processed transiently in-memory inside Forge Node.js 22 and the user's browser solely to compile the requested <code>.xlsx</code>, <code>.docx</code>, or <code>.pdf</code> file. Exported issue contents are never persisted in app storage.</li>
+      <li><strong>Tenant Configuration (Forge KVS):</strong> Global branding preferences (organization name, hex color, footer text, optional logo) and Site Admin security policy flags.</li>
+      <li><strong>Uploaded Corporate Templates (Forge Object Store):</strong> Optional <code>.xlsx</code> and <code>.docx</code> template files uploaded by your administrators, along with template metadata (filename, size, upload timestamp, uploader Atlassian Account ID).</li>
+    </ul>
+
+    <h2>3. Subprocessors &amp; Data Residency</h2>
+    <p>The sole infrastructure processor hosting the app runtime and app storage is <strong>Atlassian Pty Ltd / Atlassian US, Inc.</strong> via the Atlassian Forge platform. Your data remains pinned to your configured Atlassian Cloud Data Residency realm.</p>
+
+    <h2>4. Data Retention &amp; GDPR / CCPA Right to Erasure</h2>
+    <ul>
+      <li>Administrators can delete any uploaded corporate template immediately inside the app's <strong>Corporate Templates</strong> tab.</li>
+      <li>Uninstalling VaultExport for Jira from your Jira site terminates access immediately, and Atlassian Forge automatically purges tenant-scoped Forge storage in accordance with Atlassian's Forge storage lifecycle policy.</li>
+      <li>For any GDPR, CCPA, or data deletion inquiry, email <a href="mailto:contact.k20b@gmail.com">contact.k20b@gmail.com</a>. We respond within 5 business days (and always within statutory 30-day limits).</li>
+    </ul>
+
+    <h2>5. Billing &amp; Marketplace Transaction Data</h2>
+    <p>Subscriptions and invoices are processed exclusively by Atlassian Marketplace ("Paid via Atlassian"). We receive only standard Atlassian Marketplace license and billing contact records necessary for accounting, tax compliance, and customer support.</p>
+
+    <h2>6. Contact</h2>
+    <p>VaultExport Studio — France (EU). Privacy inquiries: <a href="mailto:contact.k20b@gmail.com">contact.k20b@gmail.com</a>.</p>
+  </main>
+
+  <footer class="container footer">
+    <span>&copy; 2026 VaultExport Studio.</span>
+    <span><a href="./index.html">Overview</a> &middot; <a href="./security.html">Security</a> &middot; <a href="./eula.html">EULA</a> &middot; <a href="./support.html">Support</a></span>
+  </footer>
+</body>
+</html>

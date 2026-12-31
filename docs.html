@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Documentation — VaultExport for Jira</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="./index.html">
+        <img src="./assets/icon-144x144.png" alt="VaultExport icon" />
+        <span>VaultExport for Jira</span>
+      </a>
+      <nav class="nav">
+        <a href="./index.html">Overview</a>
+        <a class="active" href="./docs.html">Documentation</a>
+        <a href="./security.html">Security &amp; Trust</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./eula.html">EULA</a>
+        <a href="./support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container section">
+    <span class="badge">User &amp; Admin Guide</span>
+    <h1>VaultExport for Jira Documentation</h1>
+    <p class="lead">Everything you need to export Excel, Word, and PDF reports, upload corporate templates, configure JSM safety guardrails, and wire Jira Automation rules.</p>
+
+    <h2>1. Where to Access VaultExport in Jira</h2>
+    <ul>
+      <li><strong>Issue Action:</strong> Open any Jira or Jira Service Management issue &rarr; click <code>...</code> (Actions) &rarr; <strong>Export with VaultExport</strong>. Automatically scopes to that issue key.</li>
+      <li><strong>Project Page:</strong> Open any project sidebar &rarr; <strong>VaultExport Reports</strong>. Automatically scopes to that project's JQL.</li>
+      <li><strong>Global App Studio:</strong> Top navigation &rarr; <strong>Apps &rarr; VaultExport Studio</strong>. Run cross-project JQL exports up to <strong>5,000 issues</strong>, manage Corporate Templates, and configure Site Admin policies.</li>
+    </ul>
+
+    <h2>2. Audience Guardrails (Fail-Closed JSM Protection)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Mode</th>
+          <th>Behavior</th>
+          <th>Recommended Use</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Customer-Safe Copy (Default)</strong></td>
+          <td>Strict field allowlist. On JSM projects, includes comments <strong>only</strong> when <code>jsdPublic === true</code>. Strips all role/group-restricted comments, all worklogs, all changelogs, issue links, and raw JQL strings.</td>
+          <td>Sending tickets, incident summaries, or SLA packs to external clients, regulators, or auditors.</td>
+        </tr>
+        <tr>
+          <td><strong>Internal Team Copy</strong></td>
+          <td>Requires explicit confirmation modal in UI (or explicit Site Admin policy opt-in for Jira Automation). Unlocks internal comments, full worklog ledger, audit changelogs, and issue links — and stamps an unmistakable <code>INTERNAL USE ONLY — NOT FOR EXTERNAL DISTRIBUTION</code> header watermark.</td>
+          <td>Internal engineering postmortems, sprint audits, and billing reconciliation.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>3. Corporate Templates (.xlsx &amp; .docx)</h2>
+    <p>Upload your existing corporate Excel or Word templates (up to <strong>10 MB</strong> each) in the <strong>Corporate Templates</strong> tab. Files are stored exclusively inside Atlassian Forge Object Store within your Atlassian Data Residency realm.</p>
+
+    <h3>Excel (<code>.xlsx</code>) Placeholders</h3>
+    <p>VaultExport performs surgical OOXML worksheet updates that preserve your existing <code>/xl/charts/*</code>, <code>/xl/drawings/*</code>, <code>/xl/pivotTables/*</code>, and cell styles byte-for-byte, and sets <code>fullCalcOnLoad="1"</code> so Excel recalculates dependent KPI formulas immediately upon open.</p>
+    <ul>
+      <li>Document-level tokens: <code>{{report.title}}</code>, <code>{{report.audience}}</code>, <code>{{report.generatedAt}}</code>, <code>{{report.issueCount}}</code>, <code>{{branding.companyName}}</code></li>
+      <li>Single-issue tokens: <code>{{issue.key}}</code>, <code>{{issue.summary}}</code>, <code>{{issue.status}}</code>, <code>{{issue.priority}}</code>, <code>{{issue.assignee}}</code></li>
+      <li>Repeating table row tokens (place on one template row; VaultExport expands one row per exported issue): <code>{{issues[].key}}</code>, <code>{{issues[].summary}}</code>, <code>{{issues[].status}}</code>, <code>{{issues[].priority}}</code>, <code>{{issues[].issueType}}</code>, <code>{{issues[].assignee}}</code>, <code>{{issues[].reporter}}</code>, <code>{{issues[].created}}</code>, <code>{{issues[].updated}}</code></li>
+    </ul>
+    <p>Click <strong>Download Starter .xlsx Template</strong> inside the Corporate Templates tab to download a working starter template immediately.</p>
+
+    <h3>Word (<code>.docx</code>) Placeholders</h3>
+    <ul>
+      <li>Header tokens: <code>{title}</code>, <code>{companyName}</code>, <code>{generatedAt}</code>, <code>{audienceLabel}</code>, <code>{watermark}</code>, <code>{issueCount}</code></li>
+      <li>Repeating loop: <code>{#issues}{key} — {summary} ({status} / {priority}){/issues}</code></li>
+      <li>Nested fields inside <code>{#issues}</code>: <code>{description}</code>, <code>{assignee}</code>, <code>{reporter}</code>, <code>{#comments}{author}: {body}{/comments}</code></li>
+    </ul>
+
+    <h2>4. Dual-Lane Jira Automation Action</h2>
+    <p>In Jira Project Settings or Global Automation, add the action <strong>Generate &amp; Attach VaultExport Report</strong> (from VaultExport Studio):</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Input Field</th>
+          <th>Required</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>issueKey</code></td><td>Yes</td><td>Target issue where the generated file is attached (e.g. <code>{{issue.key}}</code>).</td></tr>
+        <tr><td><code>format</code></td><td>Yes</td><td><code>pdf</code>, <code>docx</code>, or <code>xlsx</code>.</td></tr>
+        <tr><td><code>jql</code></td><td>No</td><td>Optional bulk JQL query (leave blank to export only <code>issueKey</code>).</td></tr>
+        <tr><td><code>templateId</code></td><td>No</td><td>Uploaded template ID or omit for built-in dossier.</td></tr>
+        <tr><td><code>audienceMode</code></td><td>No</td><td>Defaults fail-closed to <code>customer_safe</code>. Set <code>internal</code> only after Site Admin enables Internal Automation in Security &amp; Branding.</td></tr>
+      </tbody>
+    </table>
+    <div class="callout">
+      <strong>Dual-Lane Execution Guarantee:</strong> Exports of <strong>&le;10 issues</strong> run synchronously using <code>api.asUser()</code> (respecting native Jira permissions &amp; Issue Security Levels) and immediately return Automation smart values (<code>attachmentId</code>, <code>filename</code>, <code>exportedCount</code>, <code>lane</code>). Exports of <strong>&gt;10 issues</strong> first pass a synchronous <code>asUser()</code> permission check, enqueue onto Forge's 900-second async consumer, and automatically skip issues with Jira Issue Security Levels unless explicitly enabled by a Site Admin.
+    </div>
+
+    <h2>5. Built-In Security &amp; Limits</h2>
+    <ul>
+      <li><strong>No 350-issue cliff:</strong> Paginates Jira's <code>POST /rest/api/3/search/jql</code> up to 5,000 issues with exponential <code>429 Retry-After</code> backoff and conditional pagination when comments or worklogs exceed 20 items.</li>
+      <li><strong>Inline Images:</strong> PNG and JPEG attachments up to <code>3.2 MB</code> per image are hydrated through Forge's backend resolver with zero external egress; larger attachments are safely skipped with a clear reference note.</li>
+      <li><strong>Spreadsheet Formula Safety:</strong> String values beginning with <code>=</code>, <code>+</code>, <code>-</code>, or <code>@</code> are automatically neutralized against Excel CSV/formula injection.</li>
+    </ul>
+  </main>
+
+  <footer class="container footer">
+    <span>&copy; 2026 VaultExport Studio.</span>
+    <span><a href="./security.html">Security</a> &middot; <a href="./privacy.html">Privacy</a> &middot; <a href="./eula.html">EULA</a> &middot; <a href="./support.html">Support</a></span>
+  </footer>
+</body>
+</html>
