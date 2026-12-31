@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atlassian Connect end of support: 31 Jan 2027 checklist</title>
+  <meta name="description" content="Connect support ends 31 January 2027. How to find LEGACY apps, what Forge Remote means for your data, and what happens to the Cloud Fortified badge.">
+  <link rel="canonical" href="https://vaultexport.com/connect-eol-2027.html">
+  <link rel="icon" type="image/png" href="./assets/icon-144x144.png">
+  <link rel="preload" href="./assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="VaultExport">
+  <meta property="og:title" content="Atlassian Connect end of support: 31 Jan 2027 checklist">
+  <meta property="og:description" content="Connect support ends 31 January 2027. How to find LEGACY apps, what Forge Remote means for your data, and what happens to the Cloud Fortified badge.">
+  <meta property="og:url" content="https://vaultexport.com/connect-eol-2027.html">
+  <meta property="og:image" content="https://vaultexport.com/assets/og-1200x630.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://vaultexport.com/#org",
+      "name": "VaultExport Studio",
+      "url": "https://vaultexport.com/",
+      "logo": "https://vaultexport.com/assets/icon-144x144.png",
+      "email": "support@vaultexport.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "FR"
+      }
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://vaultexport.com/connect-eol-2027.html#page",
+      "url": "https://vaultexport.com/connect-eol-2027.html",
+      "headline": "Atlassian Connect end of support: what Jira admins should check",
+      "description": "Connect support ends 31 January 2027. How to find LEGACY apps, what Forge Remote means for your data, and what happens to the Cloud Fortified badge.",
+      "inLanguage": "en",
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "author": {
+        "@id": "https://vaultexport.com/#org"
+      },
+      "publisher": {
+        "@id": "https://vaultexport.com/#org"
+      },
+      "mainEntityOfPage": "https://vaultexport.com/connect-eol-2027.html"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://vaultexport.com/connect-eol-2027.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Will Connect apps stop working on 31 January 2027?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not on that day. They stay installed but unsupported, and Atlassian says they may break without notice as Jira and Confluence change."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a Forge app automatically “Runs on Atlassian”?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Forge apps can also use the vendor’s own servers through Forge Remote. Only apps that use Atlassian’s compute and storage alone get the Runs on Atlassian badge."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What replaces the Cloud Fortified badge?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Atlassian Enterprise Certified, which opened to Forge apps in October 2026. Cloud Fortified apps do not receive it automatically."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./index.html"><img src="./assets/icon-144x144.png" width="30" height="30" alt="">VaultExport</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="./docs.html">Docs</a>
+        <a href="./security.html">Security</a>
+        <a href="./index.html#pricing">Pricing</a>
+        <a href="./index.html#compare">Compare</a>
+        <a href="./support.html">Support</a>
+      </nav>
+      <a class="button compact" href="./index.html#get">Get VaultExport</a>
+    </div>
+  </header>
+
+  <main id="main">
+<div class="wrap page-head">
+      <h1>Atlassian Connect end of support: what Jira admins should check</h1>
+      <p class="lead">Atlassian stops supporting Connect apps on 31 January 2027. Installed apps will not switch off that day, but they may break without notice. In Atlassian Administration, open Apps, Sites, your site, then Connected apps, and look for the LEGACY tag.</p>
+      <p class="small">Atlassian says over 95% of paid app seats have already moved to Forge (<a href="https://www.atlassian.com/blog/development/getting-ready-for-connect-end-of-support">source</a>). Every source on this page was checked on 31 December 2026.</p>
+    </div>
+    <div class="wrap reader">
+      <nav class="toc" aria-label="On this page">
+        <p>On this page</p>
+        <ol>
+          <li><a href="#changes">What changes</a></li>
+          <li><a href="#find">1. Find affected apps</a></li>
+          <li><a href="#version">2. Check your version</a></li>
+          <li><a href="#where">3. Ask where it runs</a></li>
+          <li><a href="#private">4. Private apps</a></li>
+          <li><a href="#decide">5. Decide app by app</a></li>
+          <li><a href="#badges">Runs on Atlassian and Cloud Fortified</a></li>
+          <li><a href="#faq">Questions</a></li>
+          <li><a href="#vaultexport">Where VaultExport fits</a></li>
+        </ol>
+      </nav>
+      <div class="flow">
+        <h2 id="changes">What changes on 31 January 2027</h2>
+        <p>Connect is the older way to build apps for Jira and Confluence Cloud. Forge replaces it. Atlassian puts it this way: “End of support doesn’t mean your installed apps will automatically stop working on January 31, 2027.” (<a href="https://support.atlassian.com/organization-administration/docs/prepare-your-apps-for-connect-end-of-support/">Atlassian Support</a>)</p>
+        <p>After that date:</p>
+        <ul>
+          <li>Atlassian fixes only critical security vulnerabilities in Connect.</li>
+          <li>Connect features may be changed or removed with less notice.</li>
+          <li>Apps that still depend on Connect may lose features or stop working, including without warning.</li>
+        </ul>
+        <p>So the risk grows over the following months. It does not all arrive on one day.</p>
+
+        <h2 id="find">1. Find affected apps</h2>
+        <p>You need to be an organization admin or a site admin.</p>
+        <ol class="steps">
+          <li>Open <a href="https://admin.atlassian.com/">Atlassian Administration</a> and select your organization.</li>
+          <li>Go to <b>Apps</b>, then <b>Sites</b>, and select a site.</li>
+          <li>Open <b>Connected apps</b>.</li>
+          <li>Write down every app with a <b>LEGACY</b> tag. Repeat for each site, including sandboxes.</li>
+        </ol>
+        <p>Then select <b>View app details</b> for each one and read the banner. A blue banner means the developer has shared a plan to move to Forge. A yellow banner means there is no plan yet, the developer does not intend to move, or a newer version is waiting for you to install it.</p>
+
+        <h2 id="version">2. Check the version you have, not only the listing</h2>
+        <p>A vendor may have moved to Forge while your site still runs the older Connect version. Some updates wait for an admin. Xporter’s release notes, for example, say “your Jira admin must manually update Xporter to the latest version” (<a href="https://docs.getxporter.app/space/XPORTERCLOUD/1315635410">Xporter</a>).</p>
+        <p>If an update is waiting, read the permissions it asks for before you approve it.</p>
+
+        <h2 id="where">3. Ask where the new version runs</h2>
+        <p>A Forge app is not always hosted by Atlassian. There are two kinds:</p>
+        <table class="table stack">
+          <thead><tr><th scope="col">Kind of app</th><th scope="col">Where your data is processed</th><th scope="col">What to ask the vendor</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Runs on Atlassian</th><td data-label="Where your data is processed">“Apps exclusively use Atlassian-hosted compute and storage.” (<a href="https://developer.atlassian.com/platform/forge/runs-on-atlassian/">Atlassian</a>)</td><td data-label="What to ask the vendor">Which permissions does it need inside our site, and why?</td></tr>
+            <tr><th scope="row">Forge Remote</th><td data-label="Where your data is processed">The vendor’s own servers also take part</td><td data-label="What to ask the vendor">Which data leaves Atlassian, where is it stored, and for how long?</td></tr>
+          </tbody>
+        </table>
+        <p>Forge Remote is a supported way to build an app, and many good apps need it. The point is to know which kind you have, because it changes your data protection records.</p>
+
+        <h2 id="private">4. Do not forget private apps</h2>
+        <p>Apps your own team or a contractor built are affected too. Atlassian says they “must be moved to Forge to remain functional after the support deadline”. Find out who maintains each one before January ends.</p>
+
+        <h2 id="decide">5. Decide app by app</h2>
+        <table class="table stack">
+          <thead><tr><th scope="col">What you see</th><th scope="col">What to do</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">An update is waiting</th><td>Read the new permissions, then install it</td></tr>
+            <tr><th scope="row">Blue banner with a plan</th><td>Note the date and test again after the move</td></tr>
+            <tr><th scope="row">Yellow banner and no plan</th><td>Ask the developer once, and start testing a replacement</td></tr>
+            <tr><th scope="row">A private app</th><td>Plan the move to Forge with whoever maintains it</td></tr>
+            <tr><th scope="row">Nobody uses it</th><td>Uninstall it</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="badges">Runs on Atlassian vs Cloud Fortified</h2>
+        <p>They answer different questions. Runs on Atlassian says where an app runs. Cloud Fortified said how reliably a vendor operates it, and it is about to disappear: “Existing Cloud Fortified apps can retain their badge until January 31, 2027” (<a href="https://developer.atlassian.com/platform/marketplace/changelog/">Marketplace changelog</a>). Its replacement is called Atlassian Enterprise Certified.</p>
+        <table class="table stack">
+          <thead><tr><th scope="col">Badge</th><th scope="col">What it tells you</th><th scope="col">What it does not tell you</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Runs on Atlassian</th><td data-label="What it tells you">The app uses only Atlassian’s compute and storage and follows your site’s data residency. Atlassian detects this automatically</td><td data-label="What it does not tell you">How careful the developer is. Atlassian notes that these controls “do not prevent misuse of access granted to the app”</td></tr>
+            <tr><th scope="row">Cloud Fortified</th><td data-label="What it tells you">The vendor took part in a bug bounty, showed reliability at scale and offered support around the clock on weekdays (<a href="https://www.atlassian.com/trust/marketplace">Atlassian</a>)</td><td data-label="What it does not tell you">Where your data is processed. New applications closed on 1 September 2026</td></tr>
+            <tr><th scope="row">Atlassian Enterprise Certified</th><td data-label="What it tells you">Atlassian checked evidence such as a SOC 2 or ISO 27001 report and a yearly penetration test (<a href="https://support.atlassian.com/organization-administration/docs/what-is-the-atlassian-enterprise-certified-program/">Atlassian</a>)</td><td data-label="What it does not tell you">That data stays with Atlassian. Certified apps may use the vendor’s servers. The program opened in October 2026, so few apps have the badge yet</td></tr>
+          </tbody>
+        </table>
+        <p>An app can hold more than one badge. If your policy names Cloud Fortified, update it now, because the badge will no longer exist after January.</p>
+
+        <h2 id="faq">Questions</h2>
+        <div class="faq">
+          <div>
+            <h3>Will Connect apps stop working on 31 January 2027?</h3>
+            <div><p>Not on that day. They stay installed but unsupported, and Atlassian says they may break without notice as Jira and Confluence change.</p></div>
+          </div>
+          <div>
+            <h3>Is a Forge app automatically “Runs on Atlassian”?</h3>
+            <div><p>No. Forge apps can also use the vendor’s own servers through Forge Remote. Only apps that use Atlassian’s compute and storage alone get the Runs on Atlassian badge.</p></div>
+          </div>
+          <div>
+            <h3>What replaces the Cloud Fortified badge?</h3>
+            <div><p>Atlassian Enterprise Certified, which opened to Forge apps in October 2026. Cloud Fortified apps do not receive it automatically.</p></div>
+          </div>
+        </div>
+
+        <h2 id="vaultexport">Where VaultExport fits</h2>
+        <p>We publish this checklist and we also make VaultExport, an app that exports Jira tickets to PDF, Excel and Word. It was built on Forge from the start and uses no outside servers. If one of your LEGACY apps is an exporter without a migration plan, <a href="./index.html">VaultExport</a> is one of the options to test. The large exporters we checked have all moved to Forge already.</p>
+      </div>
+    </div>
+
+    <section class="closing">
+      <div class="wrap">
+        <h2>Send the ticket. Keep the notes.</h2>
+        <p>See what VaultExport makes before you install anything. The sample files come from six fictional tickets with internal notes in them.</p>
+        <div class="actions">
+          <a class="button" href="./index.html#samples">See a sample export</a>
+          <a class="button quiet" href="./docs.html">Read the documentation</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-cols">
+        <div>
+          <h2>Product</h2>
+          <ul>
+            <li><a href="./index.html">Overview</a></li>
+            <li><a href="./docs.html">Documentation</a></li>
+            <li><a href="./index.html#samples">Sample files</a></li>
+            <li><a href="./index.html#pricing">Pricing</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Compare</h2>
+          <ul>
+            <li><a href="./vs-xporter.html">VaultExport and Xporter</a></li>
+            <li><a href="./vs-better-excel-pdf.html">VaultExport and Midori</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Guides</h2>
+          <ul>
+            <li><a href="./export-jsm-without-internal-comments.html">Export tickets without internal notes</a></li>
+            <li><a href="./connect-eol-2027.html">Connect end of support</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Trust and help</h2>
+          <ul>
+            <li><a href="./security.html">Security</a></li>
+            <li><a href="./privacy.html">Privacy</a></li>
+            <li><a href="./eula.html">EULA</a></li>
+            <li><a href="./support.html">Support</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="fine">© 2026 VaultExport Studio, France. VaultExport is an independent app and is not made or endorsed by Atlassian. Atlassian, Jira and Jira Service Management are trademarks of Atlassian.</p>
+    </div>
+  </footer>
+</body>
+</html>

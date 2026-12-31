@@ -1,120 +1,511 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VaultExport for Jira — Zero-Egress Excel, Word &amp; PDF Exporter</title>
-  <meta name="description" content="Runs on Atlassian 3-in-1 Excel (.xlsx), Word (.docx), and Vector PDF exporter for Jira Cloud &amp; Jira Service Management with corporate templates, dual-lane automation, and zero data egress." />
-  <link rel="stylesheet" href="./styles.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Export Jira tickets without internal notes | VaultExport</title>
+  <meta name="description" content="Turn Jira and JSM tickets into PDF, Excel and Word files for clients. Internal notes, worklogs and history are left out by default. Free up to 10 users.">
+  <link rel="canonical" href="https://vaultexport.com/">
+  <link rel="icon" type="image/png" href="./assets/icon-144x144.png">
+  <link rel="preload" href="./assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VaultExport">
+  <meta property="og:title" content="Export Jira tickets without internal notes | VaultExport">
+  <meta property="og:description" content="Turn Jira and JSM tickets into PDF, Excel and Word files for clients. Internal notes, worklogs and history are left out by default. Free up to 10 users.">
+  <meta property="og:url" content="https://vaultexport.com/">
+  <meta property="og:image" content="https://vaultexport.com/assets/og-1200x630.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://vaultexport.com/#org",
+      "name": "VaultExport Studio",
+      "url": "https://vaultexport.com/",
+      "logo": "https://vaultexport.com/assets/icon-144x144.png",
+      "email": "support@vaultexport.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "FR"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://vaultexport.com/#site",
+      "url": "https://vaultexport.com/",
+      "name": "VaultExport",
+      "publisher": {
+        "@id": "https://vaultexport.com/#org"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://vaultexport.com/#app",
+      "name": "VaultExport for Jira",
+      "url": "https://vaultexport.com/",
+      "description": "Exports Jira and Jira Service Management tickets to PDF, Excel and Word. Internal notes, restricted comments, worklogs and history are left out by default.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Jira Cloud, Jira Service Management Cloud",
+      "softwareHelp": {
+        "@type": "CreativeWork",
+        "url": "https://vaultexport.com/docs.html"
+      },
+      "featureList": [
+        "Customer-safe export that leaves out internal notes by default",
+        "PDF, Excel (.xlsx) and Word (.docx) output",
+        "Your own Excel and Word templates",
+        "Jira automation action that attaches the file to an issue",
+        "Runs on Atlassian Forge and in the browser, with no outside servers"
+      ],
+      "image": "https://vaultexport.com/assets/samples/pdf-page-1.png",
+      "publisher": {
+        "@id": "https://vaultexport.com/#org"
+      },
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Up to 10 users",
+          "price": "0",
+          "priceCurrency": "USD",
+          "eligibleQuantity": {
+            "@type": "QuantitativeValue",
+            "minValue": 1,
+            "maxValue": 10,
+            "unitText": "users"
+          }
+        },
+        {
+          "@type": "Offer",
+          "name": "100 users, per month",
+          "price": "110",
+          "priceCurrency": "USD",
+          "eligibleQuantity": {
+            "@type": "QuantitativeValue",
+            "value": 100,
+            "unitText": "users"
+          }
+        },
+        {
+          "@type": "Offer",
+          "name": "250 users, per month",
+          "price": "215",
+          "priceCurrency": "USD",
+          "eligibleQuantity": {
+            "@type": "QuantitativeValue",
+            "value": 250,
+            "unitText": "users"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://vaultexport.com/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does Jira’s own export leave out internal notes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The CSV export includes comments without saying which ones are internal, and Atlassian closed the request for an external-only export as “Won’t Fix”. Our guide shows the ways around it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if my team needs the internal notes too?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Choose Internal Team Copy. It can include internal notes, restricted comments, worklogs, change history and linked issues. The app asks you to confirm, and the file is marked INTERNAL USE ONLY — NOT FOR EXTERNAL DISTRIBUTION."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where are the files made?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Your browser builds the file when you export from the app. Atlassian Forge builds it when a Jira automation rule runs. No other server is involved."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can someone export tickets they cannot open in Jira?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not from the app: it uses the permissions of the person who starts the export. Automation rules that export more than 10 issues run with the app’s own permissions, and they skip issues that have a security level unless a Jira admin allows them."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it work in projects that are not service projects?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Those projects have no internal notes, so comments are included unless they are restricted to a role or group."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I try it with more than 10 users?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, through the free trial in the Atlassian Marketplace once the listing is public. Trial files are complete and carry no watermark."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
 </head>
 <body>
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <a class="brand" href="./index.html">
-        <img src="./assets/icon-144x144.png" alt="VaultExport icon" />
-        <span>VaultExport for Jira</span>
-      </a>
-      <nav class="nav">
-        <a class="active" href="./index.html">Overview</a>
-        <a href="./docs.html">Documentation</a>
-        <a href="./security.html">Security &amp; Trust</a>
-        <a href="./privacy.html">Privacy Policy</a>
-        <a href="./eula.html">EULA</a>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./index.html"><img src="./assets/icon-144x144.png" width="30" height="30" alt="">VaultExport</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="./docs.html">Docs</a>
+        <a href="./security.html">Security</a>
+        <a href="./index.html#pricing">Pricing</a>
+        <a href="./index.html#compare">Compare</a>
         <a href="./support.html">Support</a>
       </nav>
+      <a class="button compact" href="./index.html#get">Get VaultExport</a>
     </div>
   </header>
 
-  <main class="container">
-    <section class="hero">
-      <span class="badge">Runs on Atlassian · Zero External Egress</span>
-      <h1>Zero-Egress Excel, Word &amp; PDF Exports Built 100% Inside Atlassian Cloud</h1>
-      <p class="lead">
-        Replace three separate exporter apps with one pure-Forge exporter for Jira Cloud and Jira Service Management.
-        Preserve corporate Excel charts &amp; Word layouts, enforce fail-closed JSM customer-safe redaction, and automate bulk report attachments — without a single byte ever leaving Atlassian Cloud.
-      </p>
-      <div class="btn-row">
-        <a class="btn btn-primary" href="./docs.html">Read Documentation</a>
-        <a class="btn btn-secondary" href="./security.html">Security &amp; Data Residency</a>
-        <a class="btn btn-secondary" href="./support.html">Contact Support</a>
+  <main id="main">
+<section class="hero">
+      <div class="wrap">
+        <h1>Send Jira tickets to clients without the internal notes</h1>
+        <p class="lead">VaultExport turns Jira and Jira Service Management tickets into PDF, Excel and Word files. Internal notes, restricted comments, worklogs and history are left out by default.</p>
+        <div class="actions">
+          <a class="button" href="#samples">See a sample export</a>
+          <a class="button quiet" href="./docs.html">Read the documentation</a>
+          <p class="small">Free for up to 10 users. In review at the Atlassian Marketplace.</p>
+        </div>
+
+        <figure class="proof">
+          <div class="proof-pair">
+            <div class="panel">
+              <p class="label">The ticket in Jira <span>INC-2041</span></p>
+              <div class="panel-body">
+                <p class="ticket-title">Patient portal sign-in outage</p>
+                <ol class="thread">
+                  <li class="internal">
+                    <p class="who"><b>Jürgen Weiß</b> <span class="kind">Internal note</span> <span>07:04</span></p>
+                    <p>We let the certificate expire.</p>
+                  </li>
+                  <li>
+                    <p class="who"><b>Northwind Support</b> <span class="kind">Reply to customer</span> <span>08:20</span></p>
+                    <p>Sign-in works again.</p>
+                  </li>
+                  <li class="internal">
+                    <p class="who"><b>Root cause</b> <span class="kind">Field customers cannot see</span></p>
+                    <p>Signing certificate expired. The renewal reminder went to a former colleague.</p>
+                  </li>
+                </ol>
+              </div>
+            </div>
+            <div class="panel">
+              <p class="label">The PDF your client gets <span>Excerpt</span></p>
+              <div class="panel-body sheet">
+                <p class="running">Northwind Support | Customer-Safe Export</p>
+                <p class="title">INC-2041: Patient portal sign-in outage</p>
+                <p class="count">Custom Fields</p>
+                <table class="fields">
+                  <tbody>
+                    <tr><td>Affected service</td><td>Patient portal</td></tr>
+                    <tr><td>Users affected</td><td>1240</td></tr>
+                  </tbody>
+                </table>
+                <p class="count">Comments (1)</p>
+                <table class="comments">
+                  <thead><tr><th scope="col">Author</th><th scope="col">Date (UTC)</th><th scope="col">Comment</th></tr></thead>
+                  <tbody>
+                    <tr><td>Northwind Support</td><td>2026-11-18 08:20</td><td>Sign-in works again.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <div class="receipt">
+            <p><b>The app shows you what it withheld.</b> The client’s file does not mention it.</p>
+            <dl>
+              <div><dt>Internal notes</dt><dd>1</dd></div>
+              <div><dt>Custom field values</dt><dd>1</dd></div>
+              <div><dt>Worklogs</dt><dd>2</dd></div>
+              <div><dt>Attachments</dt><dd>1</dd></div>
+            </dl>
+          </div>
+          <figcaption>Fictional data. You can check this ticket on page 2 of the <a href="./assets/samples/VaultExport-Sample-Audit-Pack.pdf#page=2">sample PDF</a>.</figcaption>
+        </figure>
       </div>
-      <img class="hero-banner" src="./assets/banner-1120x548.png" alt="VaultExport zero-egress architecture visual" />
     </section>
 
-    <section class="section">
-      <h2>Why Enterprise Jira &amp; JSM Teams Switch to VaultExport</h2>
-      <div class="grid">
-        <div class="card">
-          <h3>3-in-1 Native Compilers</h3>
-          <p>Export up to 5,000 issues via JQL to multi-sheet Excel (<code>.xlsx</code> with live formulas &amp; formula-injection neutralization), editable Word dossiers (<code>.docx</code>), and crisp full-UTF-8 Vector PDFs (<code>.pdf</code> with embedded Liberation Sans fonts).</p>
+    <section class="section" id="contents">
+      <div class="wrap split">
+        <div class="intro">
+          <h2>What a <span class="nowrap">customer-safe</span> file contains</h2>
+          <p>Customer-Safe Copy is the default in the app and in Jira automation rules. Internal items are removed before the file is built.</p>
+          <p>The filter looks at fields, not at meaning. If someone pastes a private detail into the description or a public reply, it will be in the file.</p>
+          <p>Your own team can choose Internal Team Copy instead. The app asks for confirmation and marks the file INTERNAL USE ONLY.</p>
         </div>
-        <div class="card">
-          <h3>Corporate Template Preservation</h3>
-          <p>Upload your company's <code>.xlsx</code> and <code>.docx</code> templates into Atlassian Forge Object Store (<code>&le;10 MB</code>). Surgical OOXML injection keeps existing Excel charts, pivot tables, drawings, and styles intact byte-for-byte.</p>
-        </div>
-        <div class="card">
-          <h3>Fail-Closed JSM Guardrails</h3>
-          <p>Defaults strictly to <strong>Customer-Safe Copy</strong>: requires explicit <code>jsdPublic === true</code> on Jira Service Management comments, strips role/group-restricted comments, worklogs, and changelogs, and watermarks Internal Team Copies.</p>
-        </div>
-        <div class="card">
-          <h3>Dual-Lane Jira Automation</h3>
-          <p>Auto-generate and attach reports from Jira Automation rules. Single/small exports (<code>&le;10</code> issues) run synchronously as <code>asUser()</code> returning smart values; bulk exports run via 900s async Forge queues with pre-queue permission checks.</p>
-        </div>
-        <div class="card">
-          <h3>100% Runs on Atlassian</h3>
-          <p>Zero external servers, zero Forge Remotes, zero external API calls, zero CDN scripts. Your Jira data stays pinned to your Atlassian Data Residency realm with zero extra security questionnaires.</p>
-        </div>
-        <div class="card">
-          <h3>Strict CSP &amp; Zero-CVE Stack</h3>
-          <p>Compiled with pure-MIT zero-<code>eval</code> libraries verified with 0 High/Critical vulnerabilities, strict Atlassian Custom UI CSP compliance, and native Jira Light &amp; Dark mode.</p>
+        <div class="sort">
+          <div>
+            <h3>In the file</h3>
+            <ul>
+              <li>Key, summary, description, type, status, priority and dates</li>
+              <li>Names of the assignee, reporter and comment authors</li>
+              <li>Replies to the customer</li>
+              <li>Service-level (SLA) results, which you can switch off</li>
+              <li>Custom fields, unless they look internal or your customer cannot see them</li>
+              <li>PNG and JPEG images, except on service tickets</li>
+            </ul>
+          </div>
+          <div class="out">
+            <h3>Left out</h3>
+            <ul>
+              <li>Internal notes</li>
+              <li>Comments restricted to a role or group</li>
+              <li>Worklogs and time tracking</li>
+              <li>Change history</li>
+              <li>Linked issues and the parent issue</li>
+              <li>Attachments on service tickets</li>
+              <li>Email addresses and the query you used</li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section">
-      <h2>Transparent Pricing (Paid via Atlassian)</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>User Tier</th>
-            <th>Monthly Price</th>
-            <th>Included Features</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>1 – 10 users</strong></td>
-            <td><strong>Free ($0/mo)</strong></td>
-            <td>Full Excel, Word &amp; PDF exports, corporate templates, JSM guardrails, Jira Automation — no watermarks.</td>
-          </tr>
-          <tr>
-            <td><strong>11 – 100 users</strong></td>
-            <td>$1.10 / user / mo</td>
-            <td>All features, up to 5,000 issues per export, Runs on Atlassian data residency, priority email support.</td>
-          </tr>
-          <tr>
-            <td><strong>101 – 250 users</strong></td>
-            <td>$0.70 / user / mo</td>
-            <td>Volume tier automatically billed via Atlassian Marketplace.</td>
-          </tr>
-          <tr>
-            <td><strong>251 – 1,000 users</strong></td>
-            <td>$0.35 / user / mo</td>
-            <td>Enterprise volume tier with predictable marginal cost.</td>
-          </tr>
-        </tbody>
-      </table>
+    <section class="section" id="screen">
+      <div class="wrap">
+        <div class="heading">
+          <h2>Export from inside Jira</h2>
+          <p>Start from a ticket, a project or any JQL query. Choose the format and who the file is for, then export. The receipt tells you what was withheld.</p>
+        </div>
+        <figure class="screen">
+          <picture>
+            <source media="(max-width: 760px)" srcset="./assets/app-receipt.png" width="704" height="874">
+            <img src="./assets/app-export-screen.png" width="1944" height="1346" loading="lazy" alt="The VaultExport screen in Jira: format PDF, audience Customer-Safe Copy, ticket INC-2041. Below it, the receipt lists one internal note, two worklogs, one attachment and one custom field value as withheld">
+          </picture>
+          <figcaption>VaultExport’s own screen, after exporting the ticket shown at the top of this page.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="band" id="samples">
+      <div class="wrap samples">
+        <a class="page-shot" href="./assets/samples/VaultExport-Sample-Audit-Pack.pdf"><img src="./assets/samples/pdf-page-1.png" width="1240" height="1754" loading="lazy" alt="First page of the sample PDF: an audit pack title, a table of six tickets and the first ticket with its description, one public comment and an image"></a>
+        <div>
+          <h2>Inspect real output before installing</h2>
+          <p class="after-title">VaultExport’s own export code made this audit pack from six fictional tickets. The tickets held four internal notes, two restricted comments and eight worklogs. None of them is in these files.</p>
+          <ul class="files">
+            <li><span class="type">PDF</span><div><b>Report</b><p>Ticket details, tables from the descriptions, public comments, SLA results and one image.</p></div><a href="./assets/samples/VaultExport-Sample-Audit-Pack.pdf">Open PDF</a></li>
+            <li><span class="type">XLSX</span><div><b>Workbook</b><p>One sheet each for the summary, issues, comments and SLAs, with real dates and live formulas.</p></div><a href="./assets/samples/VaultExport-Sample-Audit-Pack.xlsx" download>Download XLSX</a></li>
+            <li><span class="type">DOCX</span><div><b>Document</b><p>The same tickets as a Word document you can edit.</p></div><a href="./assets/samples/VaultExport-Sample-Audit-Pack.docx" download>Download DOCX</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="wrap">
+        <h2>What VaultExport does</h2>
+        <div class="does below">
+          <article>
+            <div>
+              <h3>Fills your own Excel and Word templates</h3>
+              <p>Upload an .xlsx or .docx file and mark where the data goes. Your styles and charts stay as they are, and formulas recalculate when the file opens. There is nothing to script.</p>
+              <p><a href="./docs.html#excel">Excel placeholders</a> and <a href="./docs.html#word">Word placeholders</a></p>
+            </div>
+            <div class="example keyed">
+              <p class="cap">One row in your Excel template</p>
+              <table>
+                <tbody><tr><td><code>{{issues[].key}}</code></td><td><code>{{issues[].summary}}</code></td></tr></tbody>
+              </table>
+              <p class="cap">The same row after the export</p>
+              <table>
+                <tbody>
+                  <tr><td>ISMS-118</td><td>Quarterly backup restore test</td></tr>
+                  <tr><td>INC-2041</td><td>Patient portal sign-in outage</td></tr>
+                  <tr><td>INC-2057</td><td>Stolen laptop, disk encrypted</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+          <article>
+            <div>
+              <h3>Attaches files from a Jira automation rule</h3>
+              <p>Add one action to a rule and choose the format. VaultExport attaches the file to the issue you name. It can cover that one issue or everything a JQL query finds.</p>
+              <p>Rules make customer-safe files unless a Jira admin allows internal copies. <a href="./docs.html#automation">How the action works</a></p>
+            </div>
+            <div class="example">
+              <p class="cap">Action: Generate &amp; Attach VaultExport Report</p>
+              <table>
+                <tbody>
+                  <tr><th scope="row">Target issue</th><td><code>{{issue.key}}</code></td></tr>
+                  <tr><th scope="row">Output format</th><td>PDF</td></tr>
+                  <tr><th scope="row">Audience</th><td>Customer-Safe Copy</td></tr>
+                  <tr><th scope="row">JQL query (optional)</th><td><code>project = HELP AND resolved &gt;= startOfMonth(-1)</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+          <article>
+            <div>
+              <h3>Keeps ticket data inside Atlassian</h3>
+              <p>Files are built in your browser or on Atlassian Forge. We run no servers. The app stores your templates and settings, never the content of your tickets.</p>
+              <p>These are all the permissions it asks for. Forge blocks calls to any outside address that is not listed here, and none is. <a href="./security.html">Security details</a></p>
+            </div>
+            <div class="example">
+              <p class="cap">From the app’s manifest</p>
+              <pre><code>permissions:
+  scopes:
+    - read:jira-work
+    - read:jira-user
+    - write:jira-work
+    - read:servicedesk-request
+    - storage:app</code></pre>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <div class="wrap split">
+        <div class="intro">
+          <h2>Price</h2>
+          <p>The price depends on how many users your Jira site has. Atlassian bills it together with your other apps.</p>
+          <p class="small">The first 100 users cost $1.10 each, users 101 to 250 cost $0.70 and users 251 to 1,000 cost $0.35. US dollars before tax, as of 31 December 2026.</p>
+        </div>
+        <table class="table">
+          <thead><tr><th scope="col">Users on your site</th><th scope="col" class="num">Per month</th><th scope="col" class="num">Per user</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Up to 10</th><td class="num yes">Free</td><td class="num">$0</td></tr>
+            <tr><th scope="row">50</th><td class="num">$55</td><td class="num">$1.10</td></tr>
+            <tr><th scope="row">100</th><td class="num">$110</td><td class="num">$1.10</td></tr>
+            <tr><th scope="row">250</th><td class="num">$215</td><td class="num">$0.86</td></tr>
+            <tr><th scope="row">500</th><td class="num">$302.50</td><td class="num">$0.61</td></tr>
+            <tr><th scope="row">1,000</th><td class="num">$477.50</td><td class="num">$0.48</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" id="limits">
+      <div class="wrap split">
+        <div class="intro">
+          <h2>Limits to know before you install</h2>
+          <p>The full list is in the <a href="./docs.html#limits">documentation</a>.</p>
+        </div>
+        <ul class="facts">
+          <li><b>Your own templates work for Excel and Word, not for PDF</b>PDF files use a built-in layout with your company name, colour and footer.</li>
+          <li><b>PDF covers Latin, Greek and Cyrillic scripts</b>Characters from other scripts, such as Japanese, Chinese, Korean, Arabic, Hebrew or Thai, appear as [?], and the app tells you how many. Excel and Word files keep every script.</li>
+          <li><b>Service ticket attachments stay out of customer-safe files</b>Jira does not say whether a file came from a public reply or an internal note, so VaultExport leaves them all out.</li>
+          <li><b>One export stops at 2,500 issues</b>The app loads them page by page and tells you if more match. That is a safety limit. We will publish a tested figure once we have run it at that size on a live site.</li>
+          <li><b>Data from other apps is not supported</b>That includes Xray, Zephyr, Tempo and Table Grid.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="wrap">
+        <h2>Questions</h2>
+        <div class="faq below">
+          <div>
+            <h3>Does Jira’s own export leave out internal notes?</h3>
+            <div><p>No. The CSV export includes comments without saying which ones are internal, and Atlassian closed the request for an external-only export as “Won’t Fix”. <a href="./export-jsm-without-internal-comments.html">Our guide</a> shows the ways around it.</p></div>
+          </div>
+          <div>
+            <h3>What if my team needs the internal notes too?</h3>
+            <div><p>Choose Internal Team Copy. It can include internal notes, restricted comments, worklogs, change history and linked issues. The app asks you to confirm, and the file is marked INTERNAL USE ONLY — NOT FOR EXTERNAL DISTRIBUTION.</p></div>
+          </div>
+          <div>
+            <h3>Where are the files made?</h3>
+            <div><p>Your browser builds the file when you export from the app. Atlassian Forge builds it when a Jira automation rule runs. No other server is involved.</p></div>
+          </div>
+          <div>
+            <h3>Can someone export tickets they cannot open in Jira?</h3>
+            <div><p>Not from the app: it uses the permissions of the person who starts the export. Automation rules that export more than 10 issues run with the app’s own permissions, and they skip issues that have a security level unless a Jira admin allows them.</p></div>
+          </div>
+          <div>
+            <h3>Does it work in projects that are not service projects?</h3>
+            <div><p>Yes. Those projects have no internal notes, so comments are included unless they are restricted to a role or group.</p></div>
+          </div>
+          <div>
+            <h3>Can I try it with more than 10 users?</h3>
+            <div><p>Yes, through the free trial in the Atlassian Marketplace once the listing is public. Trial files are complete and carry no watermark.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="compare">
+      <div class="wrap">
+        <h2>Compare and plan</h2>
+        <ul class="links below">
+          <li><a href="./export-jsm-without-internal-comments.html">Export service tickets without internal notes</a><p>What Jira’s own exports do with internal notes, and how to keep them out.</p></li>
+          <li><a href="./connect-eol-2027.html">Connect end of support, 31 January 2027</a><p>A checklist for Jira admins, and what the Marketplace badges mean.</p></li>
+          <li><a href="./vs-xporter.html">VaultExport and Xporter compared</a><p>Where each one runs, internal comments, limits and price.</p></li>
+          <li><a href="./vs-better-excel-pdf.html">VaultExport and the Midori exporters compared</a><p>One app next to Better PDF Exporter and Better Excel Exporter.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="closing" id="get">
+      <div class="wrap">
+        <h2>Send the ticket. Keep the notes.</h2>
+        <p>The Atlassian Marketplace is reviewing VaultExport. Write to <a href="mailto:support@vaultexport.com?subject=Tell%20me%20when%20VaultExport%20is%20available">support@vaultexport.com</a> and we will send you one email when you can install it.</p>
+        <div class="actions">
+          <a class="button" href="./assets/samples/VaultExport-Sample-Audit-Pack.pdf">Open the sample PDF</a>
+          <a class="button quiet" href="./docs.html">Read the documentation</a>
+        </div>
+      </div>
     </section>
   </main>
 
-  <footer class="container footer">
-    <span>&copy; 2026 VaultExport Studio. Independent Atlassian Forge App.</span>
-    <span>
-      <a href="./security.html">Security</a> &middot;
-      <a href="./privacy.html">Privacy</a> &middot;
-      <a href="./eula.html">EULA</a> &middot;
-      <a href="./support.html">Support</a>
-    </span>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-cols">
+        <div>
+          <h2>Product</h2>
+          <ul>
+            <li><a href="./index.html">Overview</a></li>
+            <li><a href="./docs.html">Documentation</a></li>
+            <li><a href="./index.html#samples">Sample files</a></li>
+            <li><a href="./index.html#pricing">Pricing</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Compare</h2>
+          <ul>
+            <li><a href="./vs-xporter.html">VaultExport and Xporter</a></li>
+            <li><a href="./vs-better-excel-pdf.html">VaultExport and Midori</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Guides</h2>
+          <ul>
+            <li><a href="./export-jsm-without-internal-comments.html">Export tickets without internal notes</a></li>
+            <li><a href="./connect-eol-2027.html">Connect end of support</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Trust and help</h2>
+          <ul>
+            <li><a href="./security.html">Security</a></li>
+            <li><a href="./privacy.html">Privacy</a></li>
+            <li><a href="./eula.html">EULA</a></li>
+            <li><a href="./support.html">Support</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="fine">© 2026 VaultExport Studio, France. VaultExport is an independent app and is not made or endorsed by Atlassian. Atlassian, Jira and Jira Service Management are trademarks of Atlassian.</p>
+    </div>
   </footer>
 </body>
 </html>

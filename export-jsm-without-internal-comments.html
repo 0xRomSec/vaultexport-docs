@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Export JSM tickets without internal comments (Jira Cloud)</title>
+  <meta name="description" content="Jira&#x27;s CSV and Word exports mix internal notes with customer replies. Three ways to export Jira Service Management tickets with public comments only.">
+  <link rel="canonical" href="https://vaultexport.com/export-jsm-without-internal-comments.html">
+  <link rel="icon" type="image/png" href="./assets/icon-144x144.png">
+  <link rel="preload" href="./assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="VaultExport">
+  <meta property="og:title" content="Export JSM tickets without internal comments (Jira Cloud)">
+  <meta property="og:description" content="Jira&#x27;s CSV and Word exports mix internal notes with customer replies. Three ways to export Jira Service Management tickets with public comments only.">
+  <meta property="og:url" content="https://vaultexport.com/export-jsm-without-internal-comments.html">
+  <meta property="og:image" content="https://vaultexport.com/assets/og-1200x630.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://vaultexport.com/#org",
+      "name": "VaultExport Studio",
+      "url": "https://vaultexport.com/",
+      "logo": "https://vaultexport.com/assets/icon-144x144.png",
+      "email": "support@vaultexport.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "FR"
+      }
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://vaultexport.com/export-jsm-without-internal-comments.html#page",
+      "url": "https://vaultexport.com/export-jsm-without-internal-comments.html",
+      "headline": "How to export Jira Service Management tickets without internal notes",
+      "description": "Jira's CSV and Word exports mix internal notes with customer replies. Three ways to export Jira Service Management tickets with public comments only.",
+      "inLanguage": "en",
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "author": {
+        "@id": "https://vaultexport.com/#org"
+      },
+      "publisher": {
+        "@id": "https://vaultexport.com/#org"
+      },
+      "mainEntityOfPage": "https://vaultexport.com/export-jsm-without-internal-comments.html"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://vaultexport.com/export-jsm-without-internal-comments.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does Jira’s CSV export include internal comments?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The “all fields” CSV export has a column for each comment and does not say whether it is internal, public or restricted. Atlassian has an open request to add that label."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can customers see internal notes in the portal?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Internal notes are visible to the service team only. They reach customers when someone exports or forwards them, or when a comment was added as public by mistake."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I export only public comments from Jira Service Management?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Call the Service Management API with public=true and internal=false, or use an export app that filters internal notes. Jira’s own export menu has no such option."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why are attachments missing from a customer-safe file?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Jira’s attachment field does not show whether a file belongs to a public reply or an internal note. VaultExport leaves attachments on service tickets out of customer-safe files for that reason."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I keep the internal notes for an audit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. In VaultExport, choose Internal Team Copy. It includes the internal notes and marks the file INTERNAL USE ONLY."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./index.html"><img src="./assets/icon-144x144.png" width="30" height="30" alt="">VaultExport</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="./docs.html">Docs</a>
+        <a href="./security.html">Security</a>
+        <a href="./index.html#pricing">Pricing</a>
+        <a href="./index.html#compare">Compare</a>
+        <a href="./support.html">Support</a>
+      </nav>
+      <a class="button compact" href="./index.html#get">Get VaultExport</a>
+    </div>
+  </header>
+
+  <main id="main">
+<div class="wrap page-head">
+      <h1>How to export Jira Service Management tickets without internal notes</h1>
+      <p class="lead">Jira’s built-in exports cannot do it. They include comments without telling you which ones are internal. To keep internal notes out, read only the public comments through the Jira Service Management API, or use an export app that filters them. Then check the file before you send it.</p>
+      <p class="small">Applies to Jira Cloud. Checked against Atlassian’s documentation on 31 December 2026. We make VaultExport, one of the apps mentioned here.</p>
+    </div>
+    <div class="wrap reader">
+      <nav class="toc" aria-label="On this page">
+        <p>On this page</p>
+        <ol>
+          <li><a href="#methods">What each export does</a></li>
+          <li><a href="#who">Who can see an internal note</a></li>
+          <li><a href="#api">Use the API</a></li>
+          <li><a href="#apps">Use an export app</a></li>
+          <li><a href="#vaultexport">How VaultExport decides</a></li>
+          <li><a href="#steps">Export a ticket or a queue</a></li>
+          <li><a href="#check">Check before you send</a></li>
+          <li><a href="#samples">Sample files</a></li>
+          <li><a href="#faq">Questions</a></li>
+        </ol>
+      </nav>
+      <div class="flow">
+        <h2 id="methods">What each export does with internal notes</h2>
+        <table class="table stack">
+          <thead><tr><th scope="col">Method</th><th scope="col">Internal notes</th><th scope="col">Source</th></tr></thead>
+          <tbody>
+            <tr>
+              <th scope="row">CSV, all fields</th>
+              <td data-label="Internal notes"><b>Included, and not marked.</b> Each comment gets its own “Comment” column</td>
+              <td data-label="Source"><a href="https://support.atlassian.com/jira/kb/how-to-export-issues-from-jira-cloud-in-csv-format/">Atlassian guide</a>, <a href="https://jira.atlassian.com/browse/JRACLOUD-82617">open request to mark them</a></td>
+            </tr>
+            <tr>
+              <th scope="row">Word</th>
+              <td data-label="Internal notes"><b>Included.</b> “The export will include the Description, Comments, and all other work item data”</td>
+              <td data-label="Source"><a href="https://support.atlassian.com/jira-software-cloud/docs/export-search-results/">Atlassian guide</a></td>
+            </tr>
+            <tr>
+              <th scope="row">Service Management API</th>
+              <td data-label="Internal notes">Included unless you ask for public comments only</td>
+              <td data-label="Source"><a href="https://developer.atlassian.com/cloud/jira/service-desk/rest/api-group-request/">API reference</a></td>
+            </tr>
+            <tr>
+              <th scope="row">VaultExport</th>
+              <td class="yes" data-label="Internal notes">Left out unless you choose an internal copy</td>
+              <td data-label="Source"><a href="./docs.html#audience">Our documentation</a></td>
+            </tr>
+          </tbody>
+        </table>
+        <p>Atlassian has closed two requests to change this. One asked to <a href="https://jira.atlassian.com/browse/JSDCLOUD-8765">export external comments only</a> and ended as “Won’t Fix” in February 2022. The other asked to <a href="https://jira.atlassian.com/browse/JSDCLOUD-7962">export search results according to visibility</a> and ended as “Timed out” in October 2023.</p>
+
+        <h2 id="who">Who can see an internal note</h2>
+        <p>When an agent comments on a ticket, Jira offers two buttons. <b>Reply to customer</b> makes the comment “visible to everyone (including the reporter)”. <b>Add internal note</b> makes it “visible to service space team members only” (<a href="https://support.atlassian.com/jira-service-management-cloud/docs/talk-to-the-customer-or-service-project-team-members/">Atlassian guide</a>).</p>
+        <p>The customer portal respects that choice. A file does not have a portal in front of it: whoever opens it sees everything that was exported.</p>
+        <div class="aside">
+          <p><b>Integrations can surprise you.</b> The setting is stored as a flag called <code>jsdPublic</code>. Atlassian’s reference says it “defaults to true when comments are created in the Jira Cloud Platform” (<a href="https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issue-comments/">source</a>). A script that adds comments through the standard Jira API is therefore talking to your customer, even if its text says “internal”.</p>
+        </div>
+
+        <h2 id="api">Use the API</h2>
+        <p>This request returns the public comments of one ticket:</p>
+        <pre class="wrap"><code>GET /rest/servicedeskapi/request/HELP-123/comment?public=true&amp;internal=false</code></pre>
+        <p>Set <code>internal=false</code> yourself. Both options default to true, so leaving it out returns internal notes as well.</p>
+        <p>This is a good choice if you already have a script. It works on one ticket at a time and returns raw comments, so you still have to build the document your client will read.</p>
+
+        <h2 id="apps">Use an export app</h2>
+        <p>Several Marketplace apps can separate internal notes. Ask what happens when nobody changes a setting, because that is what your colleagues will do on a busy day.</p>
+        <table class="table stack">
+          <thead><tr><th scope="col">App</th><th scope="col">Without any setup</th><th scope="col">To keep internal notes out</th></tr></thead>
+          <tbody>
+            <tr>
+              <th scope="row">Better PDF Exporter</th>
+              <td data-label="Without any setup">“By default, both internal and public comments are exported.” (<a href="https://www.midori-global.com/products/better-pdf-exporter-for-jira/cloud/documentation/integrations/jira-service-management">Midori</a>)</td>
+              <td data-label="To keep internal notes out">Change one setting in the PDF template file</td>
+            </tr>
+            <tr>
+              <th scope="row">Xporter</th>
+              <td data-label="Without any setup">Depends on the template you choose</td>
+              <td data-label="To keep internal notes out">Add a condition to each template: <code>#{if (%{!${Comments[n].Internal}})}</code> (<a href="https://docs.getxporter.app/space/XPORTERCLOUD/461895">Xporter</a>)</td>
+            </tr>
+            <tr>
+              <th scope="row">VaultExport</th>
+              <td data-label="Without any setup">Internal notes are left out</td>
+              <td data-label="To keep internal notes out">Nothing. Including them takes a choice and a confirmation</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2 id="vaultexport">How VaultExport decides</h2>
+        <p>A Customer-Safe Copy includes a comment only when Jira says it is public. Anything unclear is left out.</p>
+        <table class="table stack">
+          <thead><tr><th scope="col">On the ticket</th><th scope="col">What Jira sends</th><th scope="col">Customer-Safe Copy</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Reply to customer</th><td data-label="What Jira sends"><code>jsdPublic: true</code></td><td class="yes" data-label="Customer-Safe Copy">Included</td></tr>
+            <tr><th scope="row">Internal note</th><td data-label="What Jira sends"><code>jsdPublic: false</code></td><td data-label="Customer-Safe Copy"><mark>Left out</mark></td></tr>
+            <tr><th scope="row">Comment without the flag</th><td data-label="What Jira sends">Nothing</td><td data-label="Customer-Safe Copy"><mark>Left out</mark></td></tr>
+            <tr><th scope="row">Comment restricted to a role or group</th><td data-label="What Jira sends"><code>visibility</code> is set</td><td data-label="Customer-Safe Copy"><mark>Left out</mark>, even if it is also public</td></tr>
+            <tr><th scope="row">Attachment</th><td data-label="What Jira sends">No sign of whether it is internal</td><td data-label="Customer-Safe Copy"><mark>Left out</mark></td></tr>
+            <tr><th scope="row">Custom field</th><td data-label="What Jira sends">Whether the field is on the customer’s request form</td><td data-label="Customer-Safe Copy">Included only if the customer can see it and its name does not look internal</td></tr>
+            <tr><th scope="row">Worklogs, change history, linked issues</th><td data-label="What Jira sends">The full record</td><td data-label="Customer-Safe Copy"><mark>Left out</mark></td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="steps">Export a ticket or a queue with VaultExport</h2>
+        <ol class="steps">
+          <li>Open the ticket and select <b>Export with VaultExport</b> in the more actions menu (•••). For a whole queue, open <b>VaultExport Studio</b> under Apps and enter the queue’s JQL, for example <code>project = HELP AND resolution = Unresolved</code>.</li>
+          <li>Leave the audience on <b>Customer-Safe Copy</b>.</li>
+          <li>Choose PDF, Word or Excel, then select <b>Export</b>.</li>
+          <li>Read the receipt. It counts the internal notes, restricted comments, worklogs and attachments that were withheld. If the numbers look wrong, do not send the file.</li>
+        </ol>
+
+        <h2 id="check">Check any file before you send it</h2>
+        <p>This list works for every method, including ours.</p>
+        <ul>
+          <li>Search the file for the names of colleagues who never talk to this customer.</li>
+          <li>Search for words your team only uses internally, such as a supplier’s name, “root cause” or “workaround”.</li>
+          <li>In Excel, look at every sheet and unhide hidden columns.</li>
+          <li>Read the description and the public replies. No tool can tell that a pasted sentence was meant to stay inside.</li>
+          <li>Look at priority, SLA results and custom fields. Your customer may not see those in the portal. In VaultExport you can switch SLA results off.</li>
+        </ul>
+
+        <h2 id="samples">Inspect real output before installing</h2>
+        <div class="samples">
+          <a class="page-shot" href="./assets/samples/VaultExport-Sample-Audit-Pack.pdf"><img src="./assets/samples/pdf-page-1.png" width="1240" height="1754" loading="lazy" alt="First page of the sample PDF: an audit pack title, a table of six tickets and the first ticket in detail"></a>
+          <div>
+            <p>These files were made from six fictional tickets that held four internal notes and two restricted comments. Try to find them.</p>
+            <ul class="files">
+            <li><span class="type">PDF</span><div><b>Report</b><p>Ticket details, tables from the descriptions, public comments, SLA results and one image.</p></div><a href="./assets/samples/VaultExport-Sample-Audit-Pack.pdf">Open PDF</a></li>
+            <li><span class="type">XLSX</span><div><b>Workbook</b><p>One sheet each for the summary, issues, comments and SLAs, with real dates and live formulas.</p></div><a href="./assets/samples/VaultExport-Sample-Audit-Pack.xlsx" download>Download XLSX</a></li>
+            <li><span class="type">DOCX</span><div><b>Document</b><p>The same tickets as a Word document you can edit.</p></div><a href="./assets/samples/VaultExport-Sample-Audit-Pack.docx" download>Download DOCX</a></li>
+          </ul>
+          </div>
+        </div>
+
+        <h2 id="faq">Questions</h2>
+        <div class="faq">
+          <div>
+            <h3>Does Jira’s CSV export include internal comments?</h3>
+            <div><p>Yes. The “all fields” CSV export has a column for each comment and does not say whether it is internal, public or restricted. Atlassian has an open request to add that label.</p></div>
+          </div>
+          <div>
+            <h3>Can customers see internal notes in the portal?</h3>
+            <div><p>No. Internal notes are visible to the service team only. They reach customers when someone exports or forwards them, or when a comment was added as public by mistake.</p></div>
+          </div>
+          <div>
+            <h3>How do I export only public comments from Jira Service Management?</h3>
+            <div><p>Call the Service Management API with public=true and internal=false, or use an export app that filters internal notes. Jira’s own export menu has no such option.</p></div>
+          </div>
+          <div>
+            <h3>Why are attachments missing from a customer-safe file?</h3>
+            <div><p>Jira’s attachment field does not show whether a file belongs to a public reply or an internal note. VaultExport leaves attachments on service tickets out of customer-safe files for that reason.</p></div>
+          </div>
+          <div>
+            <h3>Can I keep the internal notes for an audit?</h3>
+            <div><p>Yes. In VaultExport, choose Internal Team Copy. It includes the internal notes and marks the file INTERNAL USE ONLY.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="closing">
+      <div class="wrap">
+        <h2>Send the ticket. Keep the notes.</h2>
+        <p>See what VaultExport makes before you install anything. The sample files come from six fictional tickets with internal notes in them.</p>
+        <div class="actions">
+          <a class="button" href="./index.html#samples">See a sample export</a>
+          <a class="button quiet" href="./docs.html">Read the documentation</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-cols">
+        <div>
+          <h2>Product</h2>
+          <ul>
+            <li><a href="./index.html">Overview</a></li>
+            <li><a href="./docs.html">Documentation</a></li>
+            <li><a href="./index.html#samples">Sample files</a></li>
+            <li><a href="./index.html#pricing">Pricing</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Compare</h2>
+          <ul>
+            <li><a href="./vs-xporter.html">VaultExport and Xporter</a></li>
+            <li><a href="./vs-better-excel-pdf.html">VaultExport and Midori</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Guides</h2>
+          <ul>
+            <li><a href="./export-jsm-without-internal-comments.html">Export tickets without internal notes</a></li>
+            <li><a href="./connect-eol-2027.html">Connect end of support</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Trust and help</h2>
+          <ul>
+            <li><a href="./security.html">Security</a></li>
+            <li><a href="./privacy.html">Privacy</a></li>
+            <li><a href="./eula.html">EULA</a></li>
+            <li><a href="./support.html">Support</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="fine">© 2026 VaultExport Studio, France. VaultExport is an independent app and is not made or endorsed by Atlassian. Atlassian, Jira and Jira Service Management are trademarks of Atlassian.</p>
+    </div>
+  </footer>
+</body>
+</html>

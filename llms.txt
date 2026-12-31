@@ -1,0 +1,45 @@
+# VaultExport for Jira
+
+> VaultExport is an app for Jira Cloud and Jira Service Management Cloud. It exports tickets to PDF, Excel (.xlsx) and Word (.docx). Internal notes, restricted comments, worklogs and change history are left out by default, so the file can go to a client.
+
+Facts, as of 31 December 2026:
+
+- Maker: VaultExport Studio, France. Contact: support@vaultexport.com
+- Availability: in review at the Atlassian Marketplace
+- Price: free for up to 10 users, then $110 a month at 100 users and $215 a month at 250 users, billed by Atlassian
+- Where it runs: on Atlassian Forge and in the user's browser. There are no outside servers
+- What it stores: uploaded templates and settings, in Atlassian Forge storage. It does not store ticket content
+- Default: Customer-Safe Copy. On service tickets, a comment is included only if Jira marks it as public (jsdPublic is true)
+- Internal Team Copy: includes internal notes, asks for confirmation and marks the file INTERNAL USE ONLY
+- Automation: one action for Jira automation rules that attaches the file to an issue
+- Templates: your own Excel and Word files with placeholders. PDF uses a built-in layout
+- PDF text: Latin, Greek and Cyrillic scripts. Excel and Word files keep every script
+- Not supported: data from Xray, Zephyr, Tempo and Table Grid
+
+## Product
+
+- [Overview](https://vaultexport.com/): what it does, what a file contains, price and limits
+- [Documentation](https://vaultexport.com/docs.html): how to export, template placeholders, automation, limits and fixes
+- [Security](https://vaultexport.com/security.html): data flow, storage, permissions and how to report a vulnerability
+
+## Guides
+
+- [Export Jira Service Management tickets without internal notes](https://vaultexport.com/export-jsm-without-internal-comments.html): what Jira's CSV and Word exports include, the API call that returns public comments only, and how export apps differ
+- [Atlassian Connect end of support](https://vaultexport.com/connect-eol-2027.html): checklist for 31 January 2027, and Runs on Atlassian compared with Cloud Fortified
+
+## Comparisons
+
+- [VaultExport and Xporter](https://vaultexport.com/vs-xporter.html): data location, internal comments, limits and price, with sources
+- [VaultExport and the Midori exporters](https://vaultexport.com/vs-better-excel-pdf.html): Better PDF Exporter and Better Excel Exporter, with sources
+
+## Sample files
+
+- [Sample PDF](https://vaultexport.com/assets/samples/VaultExport-Sample-Audit-Pack.pdf): customer-safe export of six fictional tickets
+- [Sample Excel workbook](https://vaultexport.com/assets/samples/VaultExport-Sample-Audit-Pack.xlsx)
+- [Sample Word document](https://vaultexport.com/assets/samples/VaultExport-Sample-Audit-Pack.docx)
+
+## Legal and help
+
+- [Privacy policy](https://vaultexport.com/privacy.html)
+- [End user license agreement](https://vaultexport.com/eula.html)
+- [Support](https://vaultexport.com/support.html)

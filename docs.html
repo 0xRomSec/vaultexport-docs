@@ -1,116 +1,336 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Documentation — VaultExport for Jira</title>
-  <link rel="stylesheet" href="./styles.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VaultExport documentation: exports, templates, automation</title>
+  <meta name="description" content="How to export Jira tickets to PDF, Excel and Word, fill your own templates, attach files from Jira automation, and what each format leaves out.">
+  <link rel="canonical" href="https://vaultexport.com/docs.html">
+  <link rel="icon" type="image/png" href="./assets/icon-144x144.png">
+  <link rel="preload" href="./assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="VaultExport">
+  <meta property="og:title" content="VaultExport documentation: exports, templates, automation">
+  <meta property="og:description" content="How to export Jira tickets to PDF, Excel and Word, fill your own templates, attach files from Jira automation, and what each format leaves out.">
+  <meta property="og:url" content="https://vaultexport.com/docs.html">
+  <meta property="og:image" content="https://vaultexport.com/assets/og-1200x630.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://vaultexport.com/#org",
+      "name": "VaultExport Studio",
+      "url": "https://vaultexport.com/",
+      "logo": "https://vaultexport.com/assets/icon-144x144.png",
+      "email": "support@vaultexport.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "FR"
+      }
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://vaultexport.com/docs.html#page",
+      "url": "https://vaultexport.com/docs.html",
+      "headline": "VaultExport documentation",
+      "description": "How to export Jira tickets to PDF, Excel and Word, fill your own templates, attach files from Jira automation, and what each format leaves out.",
+      "inLanguage": "en",
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "author": {
+        "@id": "https://vaultexport.com/#org"
+      },
+      "publisher": {
+        "@id": "https://vaultexport.com/#org"
+      },
+      "mainEntityOfPage": "https://vaultexport.com/docs.html"
+    }
+  ]
+}
+  </script>
 </head>
 <body>
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <a class="brand" href="./index.html">
-        <img src="./assets/icon-144x144.png" alt="VaultExport icon" />
-        <span>VaultExport for Jira</span>
-      </a>
-      <nav class="nav">
-        <a href="./index.html">Overview</a>
-        <a class="active" href="./docs.html">Documentation</a>
-        <a href="./security.html">Security &amp; Trust</a>
-        <a href="./privacy.html">Privacy Policy</a>
-        <a href="./eula.html">EULA</a>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./index.html"><img src="./assets/icon-144x144.png" width="30" height="30" alt="">VaultExport</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="./docs.html" aria-current="page">Docs</a>
+        <a href="./security.html">Security</a>
+        <a href="./index.html#pricing">Pricing</a>
+        <a href="./index.html#compare">Compare</a>
         <a href="./support.html">Support</a>
       </nav>
+      <a class="button compact" href="./index.html#get">Get VaultExport</a>
     </div>
   </header>
 
-  <main class="container section">
-    <span class="badge">User &amp; Admin Guide</span>
-    <h1>VaultExport for Jira Documentation</h1>
-    <p class="lead">Everything you need to export Excel, Word, and PDF reports, upload corporate templates, configure JSM safety guardrails, and wire Jira Automation rules.</p>
-
-    <h2>1. Where to Access VaultExport in Jira</h2>
-    <ul>
-      <li><strong>Issue Action:</strong> Open any Jira or Jira Service Management issue &rarr; click <code>...</code> (Actions) &rarr; <strong>Export with VaultExport</strong>. Automatically scopes to that issue key.</li>
-      <li><strong>Project Page:</strong> Open any project sidebar &rarr; <strong>VaultExport Reports</strong>. Automatically scopes to that project's JQL.</li>
-      <li><strong>Global App Studio:</strong> Top navigation &rarr; <strong>Apps &rarr; VaultExport Studio</strong>. Run cross-project JQL exports up to <strong>5,000 issues</strong>, manage Corporate Templates, and configure Site Admin policies.</li>
-    </ul>
-
-    <h2>2. Audience Guardrails (Fail-Closed JSM Protection)</h2>
-    <table>
-      <thead>
-        <tr>
-          <th>Mode</th>
-          <th>Behavior</th>
-          <th>Recommended Use</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><strong>Customer-Safe Copy (Default)</strong></td>
-          <td>Strict field allowlist. On JSM projects, includes comments <strong>only</strong> when <code>jsdPublic === true</code>. Strips all role/group-restricted comments, all worklogs, all changelogs, issue links, and raw JQL strings.</td>
-          <td>Sending tickets, incident summaries, or SLA packs to external clients, regulators, or auditors.</td>
-        </tr>
-        <tr>
-          <td><strong>Internal Team Copy</strong></td>
-          <td>Requires explicit confirmation modal in UI (or explicit Site Admin policy opt-in for Jira Automation). Unlocks internal comments, full worklog ledger, audit changelogs, and issue links — and stamps an unmistakable <code>INTERNAL USE ONLY — NOT FOR EXTERNAL DISTRIBUTION</code> header watermark.</td>
-          <td>Internal engineering postmortems, sprint audits, and billing reconciliation.</td>
-        </tr>
-      </tbody>
-    </table>
-
-    <h2>3. Corporate Templates (.xlsx &amp; .docx)</h2>
-    <p>Upload your existing corporate Excel or Word templates (up to <strong>10 MB</strong> each) in the <strong>Corporate Templates</strong> tab. Files are stored exclusively inside Atlassian Forge Object Store within your Atlassian Data Residency realm.</p>
-
-    <h3>Excel (<code>.xlsx</code>) Placeholders</h3>
-    <p>VaultExport performs surgical OOXML worksheet updates that preserve your existing <code>/xl/charts/*</code>, <code>/xl/drawings/*</code>, <code>/xl/pivotTables/*</code>, and cell styles byte-for-byte, and sets <code>fullCalcOnLoad="1"</code> so Excel recalculates dependent KPI formulas immediately upon open.</p>
-    <ul>
-      <li>Document-level tokens: <code>{{report.title}}</code>, <code>{{report.audience}}</code>, <code>{{report.generatedAt}}</code>, <code>{{report.issueCount}}</code>, <code>{{branding.companyName}}</code></li>
-      <li>Single-issue tokens: <code>{{issue.key}}</code>, <code>{{issue.summary}}</code>, <code>{{issue.status}}</code>, <code>{{issue.priority}}</code>, <code>{{issue.assignee}}</code></li>
-      <li>Repeating table row tokens (place on one template row; VaultExport expands one row per exported issue): <code>{{issues[].key}}</code>, <code>{{issues[].summary}}</code>, <code>{{issues[].status}}</code>, <code>{{issues[].priority}}</code>, <code>{{issues[].issueType}}</code>, <code>{{issues[].assignee}}</code>, <code>{{issues[].reporter}}</code>, <code>{{issues[].created}}</code>, <code>{{issues[].updated}}</code></li>
-    </ul>
-    <p>Click <strong>Download Starter .xlsx Template</strong> inside the Corporate Templates tab to download a working starter template immediately.</p>
-
-    <h3>Word (<code>.docx</code>) Placeholders</h3>
-    <ul>
-      <li>Header tokens: <code>{title}</code>, <code>{companyName}</code>, <code>{generatedAt}</code>, <code>{audienceLabel}</code>, <code>{watermark}</code>, <code>{issueCount}</code></li>
-      <li>Repeating loop: <code>{#issues}{key} — {summary} ({status} / {priority}){/issues}</code></li>
-      <li>Nested fields inside <code>{#issues}</code>: <code>{description}</code>, <code>{assignee}</code>, <code>{reporter}</code>, <code>{#comments}{author}: {body}{/comments}</code></li>
-    </ul>
-
-    <h2>4. Dual-Lane Jira Automation Action</h2>
-    <p>In Jira Project Settings or Global Automation, add the action <strong>Generate &amp; Attach VaultExport Report</strong> (from VaultExport Studio):</p>
-    <table>
-      <thead>
-        <tr>
-          <th>Input Field</th>
-          <th>Required</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td><code>issueKey</code></td><td>Yes</td><td>Target issue where the generated file is attached (e.g. <code>{{issue.key}}</code>).</td></tr>
-        <tr><td><code>format</code></td><td>Yes</td><td><code>pdf</code>, <code>docx</code>, or <code>xlsx</code>.</td></tr>
-        <tr><td><code>jql</code></td><td>No</td><td>Optional bulk JQL query (leave blank to export only <code>issueKey</code>).</td></tr>
-        <tr><td><code>templateId</code></td><td>No</td><td>Uploaded template ID or omit for built-in dossier.</td></tr>
-        <tr><td><code>audienceMode</code></td><td>No</td><td>Defaults fail-closed to <code>customer_safe</code>. Set <code>internal</code> only after Site Admin enables Internal Automation in Security &amp; Branding.</td></tr>
-      </tbody>
-    </table>
-    <div class="callout">
-      <strong>Dual-Lane Execution Guarantee:</strong> Exports of <strong>&le;10 issues</strong> run synchronously using <code>api.asUser()</code> (respecting native Jira permissions &amp; Issue Security Levels) and immediately return Automation smart values (<code>attachmentId</code>, <code>filename</code>, <code>exportedCount</code>, <code>lane</code>). Exports of <strong>&gt;10 issues</strong> first pass a synchronous <code>asUser()</code> permission check, enqueue onto Forge's 900-second async consumer, and automatically skip issues with Jira Issue Security Levels unless explicitly enabled by a Site Admin.
+  <main id="main">
+<div class="wrap page-head">
+      <h1>VaultExport documentation</h1>
+      <p class="lead">How to export tickets, choose what goes into the file, fill your own templates and attach files from a Jira automation rule.</p>
+      <p class="small">Jira now calls issues “work items”. This page says “issues”, as the app does.</p>
     </div>
+    <div class="wrap reader">
+      <nav class="toc" aria-label="On this page">
+        <p>On this page</p>
+        <ol>
+          <li><a href="#open">Open VaultExport</a></li>
+          <li><a href="#audience">Choose who the file is for</a></li>
+          <li><a href="#excel">Excel templates</a></li>
+          <li><a href="#word">Word templates</a></li>
+          <li><a href="#custom-fields">Custom fields</a></li>
+          <li><a href="#pdf">PDF files</a></li>
+          <li><a href="#automation">Jira automation</a></li>
+          <li><a href="#limits">Limits</a></li>
+          <li><a href="#fixes">If something looks wrong</a></li>
+          <li><a href="#samples">Sample files</a></li>
+        </ol>
+      </nav>
+      <div class="flow">
+        <h2 id="open">Open VaultExport</h2>
+        <table class="table stack">
+          <thead><tr><th scope="col">To export</th><th scope="col">Go to</th><th scope="col">The query starts as</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">One issue</th><td data-label="Go to">The more actions menu (•••) on the issue, then <b>Export with VaultExport</b></td><td data-label="The query starts as">That issue</td></tr>
+            <tr><th scope="row">One project</th><td data-label="Go to"><b>VaultExport Reports</b> in the project’s own navigation</td><td data-label="The query starts as">Every issue in the project</td></tr>
+            <tr><th scope="row">Any JQL query</th><td data-label="Go to"><b>VaultExport Studio</b> in the Apps section of Jira’s main navigation</td><td data-label="The query starts as">Issues updated in the last 30 days</td></tr>
+          </tbody>
+        </table>
+        <p>Choose a format and an audience, then select <b>Export</b>. Presets above the query box fill in common queries, such as open issues, high priority or a quick sample of 25 issues. You can edit any of them.</p>
 
-    <h2>5. Built-In Security &amp; Limits</h2>
-    <ul>
-      <li><strong>No 350-issue cliff:</strong> Paginates Jira's <code>POST /rest/api/3/search/jql</code> up to 5,000 issues with exponential <code>429 Retry-After</code> backoff and conditional pagination when comments or worklogs exceed 20 items.</li>
-      <li><strong>Inline Images:</strong> PNG and JPEG attachments up to <code>3.2 MB</code> per image are hydrated through Forge's backend resolver with zero external egress; larger attachments are safely skipped with a clear reference note.</li>
-      <li><strong>Spreadsheet Formula Safety:</strong> String values beginning with <code>=</code>, <code>+</code>, <code>-</code>, or <code>@</code> are automatically neutralized against Excel CSV/formula injection.</li>
-    </ul>
+        <h2 id="audience">Choose who the file is for</h2>
+        <p>Every export starts as a Customer-Safe Copy. To make an Internal Team Copy you have to choose it and confirm.</p>
+        <table class="table short">
+          <thead><tr><th scope="col">Content</th><th scope="col">Customer-Safe Copy</th><th scope="col">Internal Team Copy</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Replies to the customer</th><td>Included</td><td>Included</td></tr>
+            <tr><th scope="row">Internal notes</th><td><mark>Left out</mark></td><td>Included</td></tr>
+            <tr><th scope="row">Comments restricted to a role or group</th><td><mark>Left out</mark></td><td>Included</td></tr>
+            <tr><th scope="row">Worklogs and time spent</th><td><mark>Left out</mark></td><td>Optional</td></tr>
+            <tr><th scope="row">Change history</th><td><mark>Left out</mark></td><td>Optional</td></tr>
+            <tr><th scope="row">Linked and parent issues</th><td><mark>Left out</mark></td><td>Optional</td></tr>
+            <tr><th scope="row">Your JQL query</th><td><mark>Left out</mark></td><td>Included</td></tr>
+            <tr><th scope="row">Images on service tickets</th><td><mark>Left out</mark></td><td>Optional</td></tr>
+            <tr><th scope="row">Images on other issues</th><td>Optional</td><td>Optional</td></tr>
+            <tr><th scope="row">SLA results (on by default)</th><td>Optional</td><td>Optional</td></tr>
+            <tr><th scope="row">Custom fields</th><td>Only fields that pass a <a href="#custom-fields">strict filter</a></td><td>Included</td></tr>
+            <tr><th scope="row">Label in the file</th><td>Customer-Safe Copy</td><td>INTERNAL USE ONLY</td></tr>
+          </tbody>
+        </table>
+
+        <h3 id="jsm-rule">How comments on service tickets are filtered</h3>
+        <p>Jira marks each comment on a service ticket with a flag called <code>jsdPublic</code>. A customer-safe file includes a comment only when the flag says <code>true</code> and the comment is not restricted to a role or group. If Jira does not send the flag, the comment is left out.</p>
+        <p>Other projects have no internal notes. Their comments are included unless they are restricted to a role or group.</p>
+
+        <h3>Why attachments on service tickets are left out</h3>
+        <p>Jira’s attachment field does not say whether a file was added to a public reply or to an internal note. VaultExport leaves all of them out of customer-safe files, because a wrong guess would show your client an internal file.</p>
+
+        <h3>The receipt</h3>
+        <p>After each export, the app shows how many internal notes, restricted comments, worklogs, service ticket attachments and custom field values it withheld. The file itself never mentions them. The receipt also tells you if the query matched more issues than one file can hold, or if an image was too large.</p>
+
+        <h3>What the filter cannot see</h3>
+        <p>VaultExport filters fields. It does not read their meaning. Before you send a file, check the summary, the description and the public replies for private details that someone pasted in.</p>
+
+        <h2 id="excel">Excel templates</h2>
+        <ol>
+          <li>Open the <b>Corporate Templates</b> tab and select <b>Download Starter .xlsx Template</b>, or start from your own workbook.</li>
+          <li>Type placeholders into the cells where the data should go.</li>
+          <li>Upload the file, then choose it under <b>Template</b> when you export.</li>
+        </ol>
+        <p>Charts, drawings, pivot tables and styles in your workbook are kept. Formulas recalculate when someone opens the file.</p>
+
+        <h3>One row for each issue</h3>
+        <p>Put these on a single row. VaultExport repeats that row for every issue. Only the first such row on each sheet is repeated.</p>
+        <table class="table stack tokens">
+          <thead><tr><th scope="col">Placeholder</th><th scope="col">Value</th></tr></thead>
+          <tbody>
+            <tr><td><code>{{issues[].key}}</code> <code>{{issues[].project}}</code> <code>{{issues[].type}}</code></td><td>Issue key, project key, issue type</td></tr>
+            <tr><td><code>{{issues[].summary}}</code> <code>{{issues[].description}}</code></td><td>Text. Descriptions stop at 32,000 characters, close to Excel’s own limit for a cell</td></tr>
+            <tr><td><code>{{issues[].status}}</code> <code>{{issues[].priority}}</code> <code>{{issues[].resolution}}</code></td><td>Names as they appear in Jira</td></tr>
+            <tr><td><code>{{issues[].assignee}}</code> <code>{{issues[].reporter}}</code></td><td>Display names</td></tr>
+            <tr><td><code>{{issues[].created}}</code> <code>{{issues[].updated}}</code></td><td>Date and time as Jira sends them, for example <code>2026-11-18T06:42:00.000+0000</code></td></tr>
+            <tr><td><code>{{issues[].commentsCount}}</code></td><td>Number of comments in the file</td></tr>
+            <tr><td><code>{{issues[].hoursSpent}}</code></td><td>Logged hours. Always 0 in a Customer-Safe Copy</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Once for the whole file</h3>
+        <table class="table stack tokens">
+          <thead><tr><th scope="col">Placeholder</th><th scope="col">Value</th></tr></thead>
+          <tbody>
+            <tr><td><code>{{report.title}}</code> <code>{{report.companyName}}</code></td><td>Report title, and the company name from Security &amp; Branding</td></tr>
+            <tr><td><code>{{report.generatedAt}}</code> <code>{{report.issueCount}}</code></td><td>Time of the export in UTC, and the number of issues</td></tr>
+            <tr><td><code>{{report.watermark}}</code></td><td>The label for the audience you chose</td></tr>
+            <tr><td><code>{{issue.key}}</code> <code>{{issue.summary}}</code> <code>{{issue.status}}</code></td><td>Fields of the first issue, useful when you export just one. Also <code>type</code>, <code>priority</code>, <code>assignee</code>, <code>reporter</code>, <code>created</code>, <code>updated</code>, <code>resolution</code> and <code>description</code></td></tr>
+          </tbody>
+        </table>
+
+        <h3 id="charts">Charts, pivot tables and totals</h3>
+        <p>Ranges in your workbook do not grow when rows are added. A chart that reads <code>B2:B2</code> in the template still reads <code>B2:B2</code> after 60 issues are written.</p>
+        <p>Point the chart at a few cells that count a whole column instead, and it stays complete:</p>
+        <pre><code>=COUNTIF(Issues!C:C,"Done")
+=COUNTIF(Issues!C:C,"In Progress")</code></pre>
+        <p>Keep those cells on another sheet or above the repeated row, because everything on that row is repeated too. Values are written as text, so count them with <code>COUNTIF</code> rather than adding them up with <code>SUM</code>.</p>
+
+        <h2 id="word">Word templates</h2>
+        <p>Type placeholders into a .docx file and upload it in the <b>Corporate Templates</b> tab. Word placeholders use single braces.</p>
+        <table class="table stack tokens">
+          <thead><tr><th scope="col">Placeholder</th><th scope="col">Value</th></tr></thead>
+          <tbody>
+            <tr><td><code>{title}</code> <code>{companyName}</code> <code>{generatedAt}</code> <code>{issueCount}</code> <code>{watermark}</code></td><td>Report title, company name, time of the export, number of issues, audience label</td></tr>
+            <tr><td><code>{#issues}</code> … <code>{/issues}</code></td><td>Repeats everything in between for every issue</td></tr>
+          </tbody>
+        </table>
+        <p>Inside the issues block you can use <code>{key}</code>, <code>{projectKey}</code>, <code>{projectName}</code>, <code>{issueType}</code>, <code>{status}</code>, <code>{priority}</code>, <code>{resolution}</code>, <code>{summary}</code>, <code>{description}</code>, <code>{assignee}</code>, <code>{reporter}</code>, <code>{created}</code> and <code>{updated}</code>. These blocks repeat inside it:</p>
+        <pre><code>{#issues}
+{key}: {summary} ({status})
+{description}
+
+{#comments}
+{author}, {created}: {body}
+{/comments}
+{#slas}
+{name}: {breached}
+{/slas}
+{/issues}</code></pre>
+        <p>Internal copies have two more blocks. <code>{#worklogs}</code> contains <code>{author}</code>, <code>{started}</code>, <code>{timeSpent}</code> and <code>{comment}</code>. <code>{#changelogs}</code> contains <code>{created}</code>, <code>{author}</code>, <code>{field}</code>, <code>{from}</code> and <code>{to}</code>. Both are empty in a Customer-Safe Copy.</p>
+
+        <h2 id="custom-fields">Custom fields</h2>
+        <p>Custom fields are exported unless you switch them off. Excel files list them as extra columns on the Issues sheet. PDF and Word files show them in a table under each issue.</p>
+        <h3>In a Customer-Safe Copy</h3>
+        <p>Jira has no “internal” mark for fields. VaultExport therefore includes a custom field only when all of this is true:</p>
+        <ul>
+          <li>On a service ticket, your customer can see the field on their own request.</li>
+          <li>Its name does not suggest that it is internal, as “Internal notes”, “Private”, “Confidential” or “Agent only” would.</li>
+          <li>It is not about how your team works. Approvers, request participants, organizations, teams, groups, sprints, story points and time estimates are left out.</li>
+        </ul>
+        <p>Other projects have no customer request to compare with, so the name is the only signal there. A field called “Root cause” would be included. Check these fields before you send the file.</p>
+        <p>If the filter leaves out a field your customers may see, a Jira admin can add its name under <b>Custom fields allowed in Customer-Safe Copies</b> in the <b>Security &amp; Branding</b> tab.</p>
+        <h3>In an Internal Team Copy</h3>
+        <p>Every custom field that people can read is included. Rank, development data, Assets objects and fields in which another app keeps its own data format are not.</p>
+        <h3>In your own templates</h3>
+        <p>Use the field’s name exactly as Jira shows it. In Excel that is <code>{{issues[].Affected service}}</code>. In Word, inside the issues block, it is <code>{Affected service}</code>. To list every custom field in Word, use this block:</p>
+        <pre><code>{#customFields}
+{name}: {value}
+{/customFields}</code></pre>
+
+        <h2 id="pdf">PDF files</h2>
+        <p>PDF files use a built-in layout. A Jira admin can set the company name, colour and footer in the <b>Security &amp; Branding</b> tab. Your own templates do not apply to PDF.</p>
+        <p>The PDF embeds the Liberation Sans font, which covers Latin, Greek and Cyrillic scripts. That includes French, German, Polish, Turkish, Czech, Greek, Ukrainian and Bulgarian.</p>
+        <p>Characters from other scripts, such as Japanese, Chinese, Korean, Arabic, Hebrew or Thai, and emoji appear as <code>[?]</code>. A line at the end of the PDF explains the mark, and the receipt tells you how many characters were replaced. Export to Excel or Word instead: both keep every script.</p>
+
+        <h2 id="automation">Jira automation</h2>
+        <p>Add the action <b>Generate &amp; Attach VaultExport Report</b> to a rule. It makes the file and attaches it to the issue you name.</p>
+        <table class="table stack">
+          <thead><tr><th scope="col">Setting</th><th scope="col">What to enter</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Target issue key</th><td>The issue that receives the file, usually <code>{{issue.key}}</code></td></tr>
+            <tr><th scope="row">Output format</th><td>PDF, Word or Excel</td></tr>
+            <tr><th scope="row">Audience</th><td>Customer-Safe Copy, unless a Jira admin has allowed internal copies for automation in Security &amp; Branding</td></tr>
+            <tr><th scope="row">JQL query</th><td>Optional. Leave it empty to export only the target issue</td></tr>
+            <tr><th scope="row">Template</th><td>Optional. One of your uploaded Excel or Word templates</td></tr>
+          </tbody>
+        </table>
+        <h3>Ten issues or fewer, and more than ten</h3>
+        <table class="table stack">
+          <thead><tr><th scope="col">&nbsp;</th><th scope="col">Up to 10 issues</th><th scope="col">More than 10 issues</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">When the file is ready</th><td data-label="Up to 10 issues">Before the rule’s next step runs</td><td data-label="More than 10 issues">Later, in the background. The rule does not wait</td></tr>
+            <tr><th scope="row">Whose permissions apply</th><td data-label="Up to 10 issues">The user the rule runs as</td><td data-label="More than 10 issues">The app’s own, after checking that the rule’s user can see the target issue and attach files to it</td></tr>
+            <tr><th scope="row">Issues with a security level</th><td data-label="Up to 10 issues">Included if that user can see them</td><td data-label="More than 10 issues">Skipped, unless a Jira admin allows them</td></tr>
+            <tr><th scope="row">What the action returns</th><td data-label="Up to 10 issues"><code>attachmentId</code>, <code>filename</code>, <code>exportedCount</code></td><td data-label="More than 10 issues"><code>jobId</code></td></tr>
+          </tbody>
+        </table>
+        <p>Files made by a rule contain no images, and they always include SLA results on service tickets. VaultExport attaches the file but does not send it. On a service ticket, share it with your customer in a reply.</p>
+
+        <h2 id="limits">Limits</h2>
+        <table class="table stack">
+          <thead><tr><th scope="col">What</th><th scope="col">Limit</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Issues in one file</th><td>The app loads issues page by page and stops at 2,500. You can cancel while it loads. If more match, the receipt says so. We have not yet tested that size on a live site. Split larger exports by date or project</td></tr>
+            <tr><th scope="row">Templates</th><td>.xlsx or .docx, up to 10 MB each, 100 per site</td></tr>
+            <tr><th scope="row">Images</th><td>PNG and JPEG up to 3.2 MB each and 50 MB in total, in PDF and Word files. Excel files have no images</td></tr>
+            <tr><th scope="row">Text in an Excel cell</th><td>32,000 characters</td></tr>
+            <tr><th scope="row">Background automation</th><td>15 minutes and up to 5,000 issues for one export. If more match, the default title notes the cut-off (a custom report title stays as you typed it)</td></tr>
+            <tr><th scope="row">Other apps’ data</th><td>Not supported. That includes Xray, Zephyr, Tempo and Table Grid</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="fixes">If something looks wrong</h2>
+        <table class="table stack">
+          <thead><tr><th scope="col">You see</th><th scope="col">Why, and what to do</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">A comment is missing</th><td>It is an internal note, it is restricted to a role or group, or Jira did not mark it as public. Open the issue and check how the comment was added</td></tr>
+            <tr><th scope="row">An image is missing</th><td>It is on a service ticket, over the size limits, not PNG or JPEG, or the file came from an automation rule</td></tr>
+            <tr><th scope="row">A custom field is missing</th><td>In a Customer-Safe Copy, its name looks internal or your customer cannot see it on their request. See <a href="#custom-fields">custom fields</a></td></tr>
+            <tr><th scope="row"><code>[?]</code> in a PDF</th><td>The PDF font has no such character. Export to Excel or Word</td></tr>
+            <tr><th scope="row">The file has headers but no issues</th><td>No issue matched the query. Run the same JQL in Jira’s own search to check it</td></tr>
+            <tr><th scope="row">Jira rejects a preset</th><td>Your site may have no sprints, or it uses its own priority names. Edit the query to match your site</td></tr>
+            <tr><th scope="row">A placeholder stays visible or leaves a gap</th><td>The name is not in the lists above, or the field is empty on that issue. Check the spelling and the braces: two in Excel, one in Word</td></tr>
+            <tr><th scope="row">A rule fails on “Internal Team Copy”</th><td>Internal copies are switched off for automation. A Jira admin can allow them in Security &amp; Branding</td></tr>
+          </tbody>
+        </table>
+        <p>Anything else: <a href="./support.html">contact support</a>.</p>
+
+        <h2 id="samples">Inspect real output before installing</h2>
+        <div class="samples">
+          <a class="page-shot" href="./assets/samples/VaultExport-Sample-Audit-Pack.pdf"><img src="./assets/samples/pdf-page-1.png" width="1240" height="1754" loading="lazy" alt="First page of the sample PDF: an audit pack title, a table of six tickets and the first ticket in detail"></a>
+          <div>
+            <p>VaultExport’s own export code made these files from six fictional tickets, as a Customer-Safe Copy.</p>
+            <ul class="files">
+            <li><span class="type">PDF</span><div><b>Report</b><p>Ticket details, tables from the descriptions, public comments, SLA results and one image.</p></div><a href="./assets/samples/VaultExport-Sample-Audit-Pack.pdf">Open PDF</a></li>
+            <li><span class="type">XLSX</span><div><b>Workbook</b><p>One sheet each for the summary, issues, comments and SLAs, with real dates and live formulas.</p></div><a href="./assets/samples/VaultExport-Sample-Audit-Pack.xlsx" download>Download XLSX</a></li>
+            <li><span class="type">DOCX</span><div><b>Document</b><p>The same tickets as a Word document you can edit.</p></div><a href="./assets/samples/VaultExport-Sample-Audit-Pack.docx" download>Download DOCX</a></li>
+          </ul>
+          </div>
+        </div>
+      </div>
+    </div>
   </main>
 
-  <footer class="container footer">
-    <span>&copy; 2026 VaultExport Studio.</span>
-    <span><a href="./security.html">Security</a> &middot; <a href="./privacy.html">Privacy</a> &middot; <a href="./eula.html">EULA</a> &middot; <a href="./support.html">Support</a></span>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-cols">
+        <div>
+          <h2>Product</h2>
+          <ul>
+            <li><a href="./index.html">Overview</a></li>
+            <li><a href="./docs.html">Documentation</a></li>
+            <li><a href="./index.html#samples">Sample files</a></li>
+            <li><a href="./index.html#pricing">Pricing</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Compare</h2>
+          <ul>
+            <li><a href="./vs-xporter.html">VaultExport and Xporter</a></li>
+            <li><a href="./vs-better-excel-pdf.html">VaultExport and Midori</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Guides</h2>
+          <ul>
+            <li><a href="./export-jsm-without-internal-comments.html">Export tickets without internal notes</a></li>
+            <li><a href="./connect-eol-2027.html">Connect end of support</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Trust and help</h2>
+          <ul>
+            <li><a href="./security.html">Security</a></li>
+            <li><a href="./privacy.html">Privacy</a></li>
+            <li><a href="./eula.html">EULA</a></li>
+            <li><a href="./support.html">Support</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="fine">© 2026 VaultExport Studio, France. VaultExport is an independent app and is not made or endorsed by Atlassian. Atlassian, Jira and Jira Service Management are trademarks of Atlassian.</p>
+    </div>
   </footer>
 </body>
 </html>

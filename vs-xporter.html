@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VaultExport vs Xporter for Jira Cloud: what differs</title>
+  <meta name="description" content="Xporter runs on its vendor&#x27;s servers. VaultExport runs on Atlassian Forge. Compare data location, internal comments, limits and price, with sources.">
+  <link rel="canonical" href="https://vaultexport.com/vs-xporter.html">
+  <link rel="icon" type="image/png" href="./assets/icon-144x144.png">
+  <link rel="preload" href="./assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="VaultExport">
+  <meta property="og:title" content="VaultExport vs Xporter for Jira Cloud: what differs">
+  <meta property="og:description" content="Xporter runs on its vendor&#x27;s servers. VaultExport runs on Atlassian Forge. Compare data location, internal comments, limits and price, with sources.">
+  <meta property="og:url" content="https://vaultexport.com/vs-xporter.html">
+  <meta property="og:image" content="https://vaultexport.com/assets/og-1200x630.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://vaultexport.com/#org",
+      "name": "VaultExport Studio",
+      "url": "https://vaultexport.com/",
+      "logo": "https://vaultexport.com/assets/icon-144x144.png",
+      "email": "support@vaultexport.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "FR"
+      }
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://vaultexport.com/vs-xporter.html#page",
+      "url": "https://vaultexport.com/vs-xporter.html",
+      "headline": "VaultExport and Xporter compared",
+      "description": "Xporter runs on its vendor's servers. VaultExport runs on Atlassian Forge. Compare data location, internal comments, limits and price, with sources.",
+      "inLanguage": "en",
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "author": {
+        "@id": "https://vaultexport.com/#org"
+      },
+      "publisher": {
+        "@id": "https://vaultexport.com/#org"
+      },
+      "mainEntityOfPage": "https://vaultexport.com/vs-xporter.html"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://vaultexport.com/vs-xporter.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does Xporter export internal comments?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on the template. Xporter’s documentation gives a condition that keeps only public comments, and you add it to each template that prints comments."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will Xporter stop working when Connect support ends?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We have no reason to think so. Its current Cloud version is on Forge. The vendor’s release notes say that “your Jira admin must manually update Xporter to the latest version” (Xporter Cloud 10.0.0), so check that yours has."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is VaultExport cheaper than Xporter?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes at the sizes we checked on 31 December 2026: free instead of $10 for up to 10 users, $110 instead of $355 for 100 users, and $215 instead of $488.50 for 250 users, per month."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./index.html"><img src="./assets/icon-144x144.png" width="30" height="30" alt="">VaultExport</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="./docs.html">Docs</a>
+        <a href="./security.html">Security</a>
+        <a href="./index.html#pricing">Pricing</a>
+        <a href="./index.html#compare">Compare</a>
+        <a href="./support.html">Support</a>
+      </nav>
+      <a class="button compact" href="./index.html#get">Get VaultExport</a>
+    </div>
+  </header>
+
+  <main id="main">
+<div class="wrap page-head">
+      <div class="head-pair">
+        <div>
+          <h1>VaultExport and Xporter compared</h1>
+          <p class="lead">Xporter has more formats, ready-made templates and integrations. VaultExport costs $110 a month at 100 users instead of $355, runs on Atlassian’s own infrastructure, and leaves internal service-desk notes out of files unless you ask for them.</p>
+          <p class="small">We make VaultExport. Statements about Xporter link to its vendor’s documentation or Marketplace listing, checked 31 December 2026. If we got something wrong, tell us at <a href="mailto:support@vaultexport.com">support@vaultexport.com</a>.</p>
+        </div>
+        <div class="bars">
+          <h2>Price per month</h2>
+          <dl>
+            <dt>Xporter, 100 users <b>$355</b></dt><dd style="width:72.7%"></dd>
+            <dt>VaultExport, 100 users <b>$110</b></dt><dd class="ours" style="width:22.5%"></dd>
+            <dt>Xporter, 250 users <b>$488.50</b></dt><dd style="width:100%"></dd>
+            <dt>VaultExport, 250 users <b>$215</b></dt><dd class="ours" style="width:44%"></dd>
+          </dl>
+          <p>Atlassian Marketplace, monthly billing, US dollars</p>
+        </div>
+      </div>
+    </div>
+
+    <section class="wrap tail">
+      <table class="table stack versus">
+        <thead><tr><th scope="col">&nbsp;</th><th scope="col">Xporter</th><th scope="col">VaultExport</th></tr></thead>
+        <tbody>
+          <tr>
+            <th scope="row">Internal comments</th>
+            <td data-label="Xporter">Kept out by a condition you add to each template: <code>#{if (%{!${Comments[n].Internal}})}</code> <a class="src" href="https://docs.getxporter.app/space/XPORTERCLOUD/461895">Xporter: Agent View</a></td>
+            <td data-label="VaultExport">Left out by default. An internal copy asks for confirmation and is marked INTERNAL USE ONLY <a class="src" href="./docs.html#audience">Our documentation</a></td>
+          </tr>
+          <tr>
+            <th scope="row">Where files are made</th>
+            <td data-label="Xporter"><q>This means it runs on our own servers but integrates seamlessly with Jira and Confluence through the Forge platform.</q> <a class="src" href="https://docs.getxporter.app/space/XPORTERCLOUD/1037336579">Xporter: Forge FAQ</a></td>
+            <td data-label="VaultExport">In your browser, or on Atlassian Forge for automation rules <a class="src" href="./security.html">Security details</a></td>
+          </tr>
+          <tr>
+            <th scope="row">Plans to run on Atlassian</th>
+            <td data-label="Xporter"><q>We are not currently building a Forge Native app, which would run entirely within Atlassian’s infrastructure.</q> <a class="src" href="https://docs.getxporter.app/space/XPORTERCLOUD/1037336579">Xporter: Forge FAQ</a></td>
+            <td data-label="VaultExport">Already does</td>
+          </tr>
+          <tr>
+            <th scope="row">Output formats</th>
+            <td data-label="Xporter">PDF, DOCX, XLSX, RTF, ODT, PNG and SVG <a class="src" href="https://marketplace.atlassian.com/apps/891368/xporter-export-issues-from-jira-to-pdf-word-excel?hosting=cloud&amp;tab=overview">Marketplace listing</a></td>
+            <td data-label="VaultExport">PDF, DOCX and XLSX</td>
+          </tr>
+          <tr>
+            <th scope="row">Scheduled reports</th>
+            <td data-label="Xporter"><q>Users can create and manage up to 10 scheduled reports.</q> <a class="src" href="https://docs.getxporter.app/space/XPORTERCLOUD/15466498">Xporter: Scheduled Reports</a></td>
+            <td data-label="VaultExport">Uses Jira automation rules, so your Jira plan’s automation limits apply <a class="src" href="./docs.html#automation">Our documentation</a></td>
+          </tr>
+          <tr>
+            <th scope="row">Issues in one export</th>
+            <td data-label="Xporter"><q>Due to performance issues, bulk export is limited to 10,000 Issues.</q> <a class="src" href="https://docs.getxporter.app/space/XPORTERCLOUD/253296713">Xporter: Exporting Issues</a></td>
+            <td data-label="VaultExport">The app stops at 2,500 and tells you if more match. We have not yet tested that size on a live site <a class="src" href="./docs.html#limits">Our limits</a></td>
+          </tr>
+          <tr>
+            <th scope="row">Price for up to 10 users</th>
+            <td data-label="Xporter">$10 a month <a class="src" href="https://marketplace.atlassian.com/apps/891368/xporter-export-issues-from-jira-to-pdf-word-excel?hosting=cloud&amp;tab=pricing">Marketplace pricing</a></td>
+            <td data-label="VaultExport">Free <a class="src" href="./index.html#pricing">Our prices</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>Which one to choose</h2>
+        <div class="pick below">
+          <div>
+            <h3>Choose Xporter if you need</h3>
+            <ul>
+              <li>RTF, ODT, PNG or SVG files</li>
+              <li>a store of ready-made templates</li>
+              <li><a href="https://docs.getxporter.app/space/XPORTERCLOUD/461874">exports from the customer portal</a></li>
+              <li>data from <a href="https://docs.getxporter.app/space/XPORTERCLOUD/526612">Xray</a>, <a href="https://docs.getxporter.app/space/XPORTERCLOUD/460267">Tempo</a> or <a href="https://docs.getxporter.app/space/XPORTERCLOUD/558288">Table Grid</a></li>
+              <li>a product with a long record: close to 300 public reviews. VaultExport is new and has none</li>
+            </ul>
+          </div>
+          <div class="ours">
+            <h3>Choose VaultExport if you need</h3>
+            <ul>
+              <li>files that leave out internal notes without anyone setting it up</li>
+              <li>ticket data that never reaches a vendor’s server</li>
+              <li>a lower price, and no charge for up to 10 users</li>
+              <li>exports started from ordinary Jira automation rules</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split">
+        <div class="intro"><h2>What switching involves</h2></div>
+        <div class="flow">
+          <p>Templates do not carry over. Xporter maps fields as <code>${Key}</code>. VaultExport uses <code>{{issues[].key}}</code> in Excel and <code>{key}</code> in Word. Plan time to rebuild each template and compare the result with the old file.</p>
+          <p>Schedules become Jira automation rules with a time-based trigger and the VaultExport action.</p>
+          <p>Before you decide, export five of your real tickets with both apps. Include one with an internal note, one with a restricted comment and one with a large table.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>Questions</h2>
+        <div class="faq below">
+          <div>
+            <h3>Does Xporter export internal comments?</h3>
+            <div><p>It depends on the template. Xporter’s documentation gives a condition that keeps only public comments, and you add it to each template that prints comments.</p></div>
+          </div>
+          <div>
+            <h3>Will Xporter stop working when Connect support ends?</h3>
+            <div><p>We have no reason to think so. Its current Cloud version is on Forge. The vendor’s release notes say that “your Jira admin must manually update Xporter to the latest version” (<a href="https://docs.getxporter.app/space/XPORTERCLOUD/1315635410">Xporter Cloud 10.0.0</a>), so check that yours has.</p></div>
+          </div>
+          <div>
+            <h3>Is VaultExport cheaper than Xporter?</h3>
+            <div><p>Yes at the sizes we checked on 31 December 2026: free instead of $10 for up to 10 users, $110 instead of $355 for 100 users, and $215 instead of $488.50 for 250 users, per month.</p></div>
+          </div>
+        </div>
+        <p class="small below">Xporter is a product of its respective owner. We are not connected with it.</p>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="wrap">
+        <h2>Send the ticket. Keep the notes.</h2>
+        <p>See what VaultExport makes before you install anything. The sample files come from six fictional tickets with internal notes in them.</p>
+        <div class="actions">
+          <a class="button" href="./index.html#samples">See a sample export</a>
+          <a class="button quiet" href="./docs.html">Read the documentation</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-cols">
+        <div>
+          <h2>Product</h2>
+          <ul>
+            <li><a href="./index.html">Overview</a></li>
+            <li><a href="./docs.html">Documentation</a></li>
+            <li><a href="./index.html#samples">Sample files</a></li>
+            <li><a href="./index.html#pricing">Pricing</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Compare</h2>
+          <ul>
+            <li><a href="./vs-xporter.html">VaultExport and Xporter</a></li>
+            <li><a href="./vs-better-excel-pdf.html">VaultExport and Midori</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Guides</h2>
+          <ul>
+            <li><a href="./export-jsm-without-internal-comments.html">Export tickets without internal notes</a></li>
+            <li><a href="./connect-eol-2027.html">Connect end of support</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Trust and help</h2>
+          <ul>
+            <li><a href="./security.html">Security</a></li>
+            <li><a href="./privacy.html">Privacy</a></li>
+            <li><a href="./eula.html">EULA</a></li>
+            <li><a href="./support.html">Support</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="fine">© 2026 VaultExport Studio, France. VaultExport is an independent app and is not made or endorsed by Atlassian. Atlassian, Jira and Jira Service Management are trademarks of Atlassian.</p>
+    </div>
+  </footer>
+</body>
+</html>
